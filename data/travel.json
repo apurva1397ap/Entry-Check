@@ -201,7 +201,7 @@
     "country": "CA",
     "rule": "visa_nationals",
     "text": "If your passport needs a Canadian visa, you usually need a Canadian transit visa to change planes in Canada. Visa-exempt travellers need an eTA.",
-    "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/apply.html",
+    "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/transit-visa/apply.html",
     "verified": "2026-12-10"
    },
    {
@@ -278,7 +278,7 @@
  "cash": {
   "GB": {
    "text": "Declare £10,000 or more in cash (or equivalent) when entering or leaving Great Britain to or from a country outside the UK. You can declare online up to 72 hours before.",
-   "url": "https://www.gov.uk/bringing-cash-into-uk"
+   "url": "https://www.gov.uk/take-cash-in-out-uk"
   },
   "IN": {
    "text": "Declare foreign currency notes over US$5,000, or over US$10,000 in total foreign exchange, to Indian customs. You can carry up to ₹25,000 in Indian rupees in or out.",
@@ -290,7 +290,7 @@
   },
   "US": {
    "text": "Declare more than US$10,000 in cash (combined) to US Customs when entering or leaving the US.",
-   "url": "https://www.cbp.gov/travel/international-visitors/kbyg/money"
+   "url": "https://www.cbp.gov/travel/international-visitors/money-monetary-instruments"
   },
   "default": "Most countries ask you to declare cash worth about US$10,000 or more. Check the destination's customs website."
  },
@@ -481,7 +481,7 @@
   "GB": {
    "name": "British embassies and emergency travel documents",
    "url": "https://www.gov.uk/world/embassies",
-   "guide": "https://www.gov.uk/emergency-travel-document"
+   "guide": "https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport"
   },
   "US": {
    "name": "US embassies and consulates",
@@ -513,7 +513,7 @@
   {
    "country": "SCHENGEN",
    "name": "Schengen: appointment availability is shown on the official visa centre of your main destination (VFS Global, TLScontact or BLS)",
-   "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en"
+   "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
   }
  ],
  "readiness": [

@@ -11,7 +11,7 @@
    "required": true,
    "when": "Within 3 days before arrival",
    "cost": "Free",
-   "url": "https://tdac.immigration.go.th",
+   "url": "https://tdac.immigration.go.th/arrival-card/",
    "verified": "2026-12-10"
   },
   {
@@ -37,7 +37,7 @@
    "required": true,
    "when": "Within 3 days before arrival",
    "cost": "Free",
-   "url": "https://eservices.ica.gov.sg/sgarrivalcard/",
+   "url": "https://eservices.ica.gov.sg/arrivalcard",
    "verified": "2026-12-10"
   },
   {
@@ -118,7 +118,7 @@
    "when": "Before you travel",
    "cost": "Fee applies",
    "note": "Not needed if you already hold a UK visa or UK residence permit.",
-   "url": "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta",
+   "url": "https://www.gov.uk/eta",
    "verified": "2026-12-10"
   },
   {
@@ -171,7 +171,7 @@
    "required": true,
    "when": "Before you travel",
    "cost": "Fee + tourism levy",
-   "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta",
+   "url": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
    "verified": "2026-12-10"
   },
   {
@@ -184,7 +184,7 @@
    "required": true,
    "when": "Before you travel",
    "cost": "Depends on passport",
-   "url": "https://eta.gov.lk",
+   "url": "https://eta.gov.lk/slvisa/",
    "verified": "2026-12-10"
   },
   {
@@ -199,7 +199,7 @@
    "when": "Not in operation. The EU has not set a start date.",
    "cost": "—",
    "note": "Don't pay any website for ETIAS yet. You will have your fingerprints and photo taken at the border under the EU Entry/Exit System (EES).",
-   "url": "https://travel-europe.europa.eu/etias_en",
+   "url": "https://travel-europe.europa.eu/en/etias",
    "verified": "2026-12-10"
   }
  ]

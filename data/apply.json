@@ -152,7 +152,7 @@
     ],
     "name": "Canada Visitor visa",
     "apply_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
-    "info_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/steps-apply-visitor-visa.html",
+    "info_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html",
     "steps": [
      "Check the document list for your situation on the official page.",
      "Create an IRCC Portal account, fill in the form and upload documents.",
@@ -216,8 +216,8 @@
      "VR"
     ],
     "name": "Schengen short-stay visa (type C)",
-    "apply_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
-    "info_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
+    "apply_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+    "info_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
     "steps": [
      "Pick the country where you'll stay longest (your 'main destination').",
      "Open that country's embassy website in the country where you live and find its official visa centre.",
@@ -351,7 +351,7 @@
     ],
     "name": "UAE tourist visa",
     "apply_url": "https://smartservices.icp.gov.ae",
-    "info_url": "https://gdrfad.gov.ae/en/node/13973",
+    "info_url": "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8",
     "where": "Apply online through the UAE's official ICP smart services or GDRFA Dubai, or through your airline (Emirates, flydubai, Etihad and Air Arabia offer visa services to their passengers), or a UAE hotel.",
     "verified": "2026-12-10"
    }
@@ -454,7 +454,7 @@
      "VOA"
     ],
     "name": "Sri Lanka ETA",
-    "apply_url": "https://eta.gov.lk",
+    "apply_url": "https://eta.gov.lk/slvisa/",
     "steps": [
      "Apply on the official website (button above) before you fly, usually at least 72 hours before.",
      "Enter your passport details exactly. The authorisation is linked to that passport.",
@@ -535,7 +535,7 @@
      "EV"
     ],
     "name": "Georgia e-Visa",
-    "apply_url": "https://www.evisa.gov.ge",
+    "apply_url": "https://www.evisa.gov.ge/GeoVisa/",
     "note": "Not needed if you qualify visa-free with a recognised visa or residence permit.",
     "verified": "2026-12-10"
    }
@@ -629,7 +629,7 @@
      "EV"
     ],
     "name": "Mongolia e-Visa",
-    "apply_url": "https://evisa.mn",
+    "apply_url": "https://evisa.mn/en",
     "verified": "2026-12-10"
    }
   ],

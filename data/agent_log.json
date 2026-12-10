@@ -1,4 +1,94 @@
 {
- "last_run": null,
- "runs": []
+ "last_run": "2026-12-10T15:13:44Z",
+ "runs": [
+  {
+   "run": "2026-12-10T15:13:44Z",
+   "mode": "safe",
+   "pages": 13,
+   "unchanged": 0,
+   "updated": [],
+   "review": [],
+   "ignored": [],
+   "links_fixed": [
+    {
+     "from": "https://eservices.ica.gov.sg/sgarrivalcard/",
+     "to": "https://eservices.ica.gov.sg/arrivalcard"
+    },
+    {
+     "from": "https://eta.gov.lk",
+     "to": "https://eta.gov.lk/slvisa/"
+    },
+    {
+     "from": "https://evisa.mn",
+     "to": "https://evisa.mn/en"
+    },
+    {
+     "from": "https://gdrfad.gov.ae/en/node/13973",
+     "to": "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8"
+    },
+    {
+     "from": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
+     "to": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
+    },
+    {
+     "from": "https://punetejashtme.gov.al/en/?p=553",
+     "to": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"
+    },
+    {
+     "from": "https://tdac.immigration.go.th",
+     "to": "https://tdac.immigration.go.th/arrival-card/"
+    },
+    {
+     "from": "https://travel-europe.europa.eu/etias_en",
+     "to": "https://travel-europe.europa.eu/en/etias"
+    },
+    {
+     "from": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/steps-apply-visitor-visa.html",
+     "to": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html"
+    },
+    {
+     "from": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/apply.html",
+     "to": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/transit-visa/apply.html"
+    },
+    {
+     "from": "https://www.cbp.gov/travel/international-visitors/kbyg/money",
+     "to": "https://www.cbp.gov/travel/international-visitors/money-monetary-instruments"
+    },
+    {
+     "from": "https://www.evisa.gov.ge",
+     "to": "https://www.evisa.gov.ge/GeoVisa/"
+    },
+    {
+     "from": "https://www.gov.uk/bringing-cash-into-uk",
+     "to": "https://www.gov.uk/take-cash-in-out-uk"
+    },
+    {
+     "from": "https://www.gov.uk/emergency-travel-document",
+     "to": "https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport"
+    },
+    {
+     "from": "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta",
+     "to": "https://www.gov.uk/eta"
+    },
+    {
+     "from": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta",
+     "to": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/"
+    },
+    {
+     "from": "https://www.mofa.gov.ae/en/Missions/London/Services/Visa-Information",
+     "to": "https://www.mofa.gov.ae/404?item=%2fmissions%2flondon%2fservices%2fvisa-information&user=extranet%5cAnonymous&site=LDSC"
+    },
+    {
+     "from": "https://www.roc-taiwan.org/in_en/post/2100.html",
+     "to": "https://www.roc-taiwan.org/Embassy_Error/error-vpn_data_url.html"
+    }
+   ],
+   "unreadable": [
+    "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines",
+    "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514",
+    "https://www.mea.gov.in/vffin.htm",
+    "https://fsi.mea.gov.in/VFFIN.htm"
+   ]
+  }
+ ]
 }
