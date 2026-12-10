@@ -470,7 +470,7 @@ const SITE_NAME = "Entry Check";
   // ---------- Events ----------
   const TABS = ["check", "explore", "trip", "tools", "guides", "updates"];
   let currentTab = null;
-  function switchTab(t, fromHash) {
+  function switchTab(t, fromHash, animate) {
     if (!TABS.includes(t)) t = "check";
     const changed = currentTab !== t;
     const apply = () => {
@@ -481,11 +481,11 @@ const SITE_NAME = "Entry Check";
       TABS.forEach((x) => document.body.classList.toggle("tab-" + x, x === t));
       if (changed && currentTab !== null) window.scrollTo({ top: 0, behavior: "instant" });
       const panel = $("#panel-" + t);
-      if (changed && currentTab !== null && !document.startViewTransition) { panel.classList.remove("panel-enter"); void panel.offsetWidth; panel.classList.add("panel-enter"); }
+      if (changed && currentTab !== null && (!animate || !document.startViewTransition)) { panel.classList.remove("panel-enter"); void panel.offsetWidth; panel.classList.add("panel-enter"); }
       currentTab = t;
     };
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (changed && currentTab !== null && document.startViewTransition && !reduce) { try { document.startViewTransition(apply); } catch (e) { apply(); } }
+    if (animate && changed && currentTab !== null && document.startViewTransition && !reduce) { try { document.startViewTransition(apply); } catch (e) { apply(); } }
     else apply();
     if (!fromHash && location.hash !== "#" + t) { try { history.replaceState(null, "", "#" + t); } catch (e) {} }
     document.dispatchEvent(new CustomEvent("entrycheck:tab", { detail: t }));
@@ -496,7 +496,7 @@ const SITE_NAME = "Entry Check";
       if (docs.length && !readDocs("docs-explore").length) { $("#docs-explore").innerHTML = ""; docs.forEach((d) => addDoc("docs-explore", d)); }
     }
   }
-  $$(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  $$(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab, false, true)));
   document.addEventListener("entrycheck:lang", () => { if ($("#result").innerHTML.trim()) window.runForm($("#check-form")); });
   window.addEventListener("hashchange", () => switchTab(location.hash.slice(1), true));
 
