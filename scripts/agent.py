@@ -203,6 +203,9 @@ def resolve(url):
         return False, url
 
 
+BAD_TARGET = re.compile(r"(404|error|not[-_]?found|login|signin|sign-in|captcha|denied|blocked|maintenance)", re.I)
+
+
 def same_site(a, b):
     ha, hb = (urllib.parse.urlparse(x).netloc.lower().removeprefix("www.") for x in (a, b))
     return ha == hb or ha.endswith("." + hb) or hb.endswith("." + ha)
@@ -216,7 +219,9 @@ def fix_links(log, fails):
         if not ok:
             fails[key] = {"count": fails.get(key, {}).get("count", 0) + 1, "error": "link not reachable", "last": TODAY.isoformat()}; continue
         fails.pop(key, None)
-        if final != url and final.startswith("https://") and same_site(url, final) and urllib.parse.urlparse(final).path not in ("", "/"):
+        fp = urllib.parse.urlparse(final)
+        if (final != url and final.startswith("https://") and same_site(url, final) and fp.path not in ("", "/")
+                and not BAD_TARGET.search(fp.path + "?" + fp.query)):
             moved[url] = final
     if moved:
         for f in ("apply.json", "forms.json", "rules.json", "travel.json"):
