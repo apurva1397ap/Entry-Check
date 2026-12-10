@@ -1,0 +1,206 @@
+{
+ "_help": "Online forms travellers must (or should) complete before arriving. 'destinations': ISO-2 codes or a group name from rules.json. 'applies': all = every foreign visitor; visa_exempt = only people who don't need a visa (visa-free or ETA in the base data). 'required': true / false (recommended).",
+ "forms": [
+  {
+   "id": "th-tdac",
+   "destinations": [
+    "TH"
+   ],
+   "name": "Thailand Digital Arrival Card (TDAC)",
+   "applies": "all",
+   "required": true,
+   "when": "Within 3 days before arrival",
+   "cost": "Free",
+   "url": "https://tdac.immigration.go.th",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "my-mdac",
+   "destinations": [
+    "MY"
+   ],
+   "name": "Malaysia Digital Arrival Card (MDAC)",
+   "applies": "all",
+   "required": true,
+   "when": "Within 3 days before arrival",
+   "cost": "Free",
+   "url": "https://imigresen-online.imi.gov.my/mdac/main",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "sg-sgac",
+   "destinations": [
+    "SG"
+   ],
+   "name": "SG Arrival Card",
+   "applies": "all",
+   "required": true,
+   "when": "Within 3 days before arrival",
+   "cost": "Free",
+   "url": "https://eservices.ica.gov.sg/sgarrivalcard/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ph-etravel",
+   "destinations": [
+    "PH"
+   ],
+   "name": "Philippines eTravel registration",
+   "applies": "all",
+   "required": true,
+   "when": "Within 72 hours before arrival (also used for departure)",
+   "cost": "Free",
+   "url": "https://etravel.gov.ph",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "id-allindonesia",
+   "destinations": [
+    "ID"
+   ],
+   "name": "All Indonesia arrival card",
+   "applies": "all",
+   "required": true,
+   "when": "Within 3 days before arrival",
+   "cost": "Free",
+   "url": "https://allindonesia.imigrasi.go.id",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "jp-vjw",
+   "destinations": [
+    "JP"
+   ],
+   "name": "Visit Japan Web",
+   "applies": "all",
+   "required": false,
+   "when": "Before you fly (speeds up immigration and customs)",
+   "cost": "Free",
+   "url": "https://www.vjw.digital.go.jp",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "kr-earrival",
+   "destinations": [
+    "KR"
+   ],
+   "name": "Korea e-Arrival Card",
+   "applies": "all",
+   "required": true,
+   "when": "Within 3 days before arrival",
+   "cost": "Free",
+   "note": "Not needed if you have an approved K-ETA.",
+   "url": "https://www.e-arrivalcard.go.kr",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "kr-keta",
+   "destinations": [
+    "KR"
+   ],
+   "name": "K-ETA (Korea Electronic Travel Authorization)",
+   "applies": "visa_exempt",
+   "required": true,
+   "when": "At least 72 hours before boarding",
+   "cost": "About 10,000 won",
+   "note": "Nationals of 22 countries (including the US, UK, Canada, Japan and Australia) are temporarily exempt until 31 Dec 2027.",
+   "url": "https://www.k-eta.go.kr",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "gb-eta",
+   "destinations": [
+    "GB"
+   ],
+   "name": "UK Electronic Travel Authorisation (ETA)",
+   "applies": "visa_exempt",
+   "required": true,
+   "when": "Before you travel",
+   "cost": "Fee applies",
+   "note": "Not needed if you already hold a UK visa or UK residence permit.",
+   "url": "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "us-esta",
+   "destinations": [
+    "US"
+   ],
+   "name": "ESTA (US Visa Waiver Program)",
+   "applies": "visa_exempt",
+   "required": true,
+   "when": "At least 72 hours before travel",
+   "cost": "Fee applies",
+   "url": "https://esta.cbp.dhs.gov",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ca-eta",
+   "destinations": [
+    "CA"
+   ],
+   "name": "Canada eTA",
+   "applies": "visa_exempt",
+   "required": true,
+   "when": "Before you fly to Canada",
+   "cost": "Fee applies",
+   "note": "US citizens don't need one.",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "au-eta",
+   "destinations": [
+    "AU"
+   ],
+   "name": "Australian ETA or eVisitor",
+   "applies": "visa_exempt",
+   "required": true,
+   "when": "Before you travel",
+   "cost": "Depends on passport",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "nz-nzeta",
+   "destinations": [
+    "NZ"
+   ],
+   "name": "NZeTA",
+   "applies": "visa_exempt",
+   "required": true,
+   "when": "Before you travel",
+   "cost": "Fee + tourism levy",
+   "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "lk-eta",
+   "destinations": [
+    "LK"
+   ],
+   "name": "Sri Lanka ETA",
+   "applies": "all",
+   "required": true,
+   "when": "Before you travel",
+   "cost": "Depends on passport",
+   "url": "https://eta.gov.lk",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "eu-etias",
+   "destinations": [
+    "SCHENGEN",
+    "CY"
+   ],
+   "name": "ETIAS (EU travel authorisation), not needed yet",
+   "applies": "visa_exempt",
+   "required": false,
+   "when": "Not in operation. The EU has not set a start date.",
+   "cost": "—",
+   "note": "Don't pay any website for ETIAS yet. You will have your fingerprints and photo taken at the border under the EU Entry/Exit System (EES).",
+   "url": "https://travel-europe.europa.eu/etias_en",
+   "verified": "2026-12-10"
+  }
+ ]
+}

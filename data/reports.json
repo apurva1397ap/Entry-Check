@@ -1,0 +1,4 @@
+{
+ "_help": "Approved traveller reports. When someone submits a report (GitHub issue labelled traveller-report), copy it here if it looks genuine. Never add personal details.",
+ "reports": []
+}

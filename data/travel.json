@@ -1,0 +1,587 @@
+{
+ "funds": {
+  "_source": {
+   "name": "EU reference amounts for crossing external borders (Official Journal C/2026/3355), as summarised by Insurte",
+   "url": "https://eur-lex.europa.eu/eli/C/2026/3355/oj/eng",
+   "verified": "2026-12-10"
+  },
+  "AT": {
+   "text": "No fixed amount: assessed case by case"
+  },
+  "BE": {
+   "cur": "EUR",
+   "options": [
+    {
+     "label": "Staying with a private host",
+     "per_day": 45
+    },
+    {
+     "label": "Staying in a hotel",
+     "per_day": 95
+    }
+   ]
+  },
+  "BG": {
+   "cur": "EUR",
+   "per_day": 50,
+   "min": 500
+  },
+  "HR": {
+   "cur": "EUR",
+   "per_day": 70
+  },
+  "CZ": {
+   "cur": "CZK",
+   "per_day": 1565,
+   "note": "For stays up to 30 days. Children under 18 show half."
+  },
+  "DK": {
+   "cur": "DKK",
+   "per_day": 350
+  },
+  "EE": {
+   "cur": "EUR",
+   "per_day": 70
+  },
+  "FI": {
+   "cur": "EUR",
+   "per_day": 50,
+   "note": "Assumes accommodation is already booked."
+  },
+  "FR": {
+   "cur": "EUR",
+   "options": [
+    {
+     "label": "Hosted by a private person",
+     "per_day": 32.5
+    },
+    {
+     "label": "Hotel booked",
+     "per_day": 65
+    },
+    {
+     "label": "No proof of accommodation",
+     "per_day": 120
+    }
+   ]
+  },
+  "DE": {
+   "cur": "EUR",
+   "per_day": 45
+  },
+  "GR": {
+   "cur": "EUR",
+   "per_day": 50,
+   "min": 300,
+   "note": "€300 minimum covers stays up to 5 days."
+  },
+  "HU": {
+   "cur": "EUR",
+   "per_day": 40
+  },
+  "IS": {
+   "cur": "ISK",
+   "per_day": 8000,
+   "fixed": 40000,
+   "note": "Plus ISK 40,000 on entry."
+  },
+  "IT": {
+   "text": "Tiered: €269.90 fixed for 1–5 days; different amounts for longer stays. Check the Italian embassy's checklist."
+  },
+  "LV": {
+   "cur": "EUR",
+   "per_day": 14,
+   "note": "For stays over 30 days, at least €700."
+  },
+  "LI": {
+   "cur": "CHF",
+   "per_day": 100
+  },
+  "LT": {
+   "cur": "EUR",
+   "per_day": 50
+  },
+  "LU": {
+   "cur": "EUR",
+   "per_day": 67
+  },
+  "MT": {
+   "cur": "EUR",
+   "per_day": 48
+  },
+  "NL": {
+   "cur": "EUR",
+   "per_day": 55
+  },
+  "NO": {
+   "cur": "NOK",
+   "options": [
+    {
+     "label": "Hosted or pre-paid accommodation",
+     "per_day": 300
+    },
+    {
+     "label": "No pre-paid accommodation",
+     "per_day": 1300
+    }
+   ]
+  },
+  "PL": {
+   "cur": "PLN",
+   "per_day": 75,
+   "min": 300,
+   "note": "PLN 300 for stays up to 4 days."
+  },
+  "PT": {
+   "cur": "EUR",
+   "per_day": 40,
+   "fixed": 75,
+   "note": "Plus €75 per entry."
+  },
+  "RO": {
+   "cur": "EUR",
+   "per_day": 50,
+   "min": 500
+  },
+  "SK": {
+   "cur": "EUR",
+   "per_day": 56
+  },
+  "SI": {
+   "cur": "EUR",
+   "per_day": 70
+  },
+  "ES": {
+   "cur": "EUR",
+   "per_day": 122.1,
+   "min": 1098.9
+  },
+  "SE": {
+   "cur": "SEK",
+   "per_day": 700
+  },
+  "CH": {
+   "cur": "CHF",
+   "per_day": 100
+  }
+ },
+ "transit": {
+  "_help": "Transit rules for changing planes without leaving the airport (airside). Check with your airline too.",
+  "hubs": [
+   {
+    "country": "GB",
+    "rule": "visa_nationals",
+    "text": "If your passport needs a UK visa, you need a Direct Airside Transit Visa (DATV) to change planes in the UK, unless you hold a valid visa for the USA, Canada, Australia or New Zealand (or other exemptions on GOV.UK). You must arrive and leave by air with a confirmed onward flight the same day.",
+    "exempt_with": [
+     {
+      "issuers": [
+       "US",
+       "CA",
+       "AU",
+       "NZ"
+      ],
+      "kinds": [
+       "visa",
+       "residence",
+       "pr"
+      ]
+     }
+    ],
+    "source_url": "https://www.gov.uk/transit-visa",
+    "verified": "2026-12-10"
+   },
+   {
+    "country": "US",
+    "rule": "all_non_exempt",
+    "text": "The USA has no airside transit. Everyone needs a US visa (or ESTA if eligible) even just to change planes.",
+    "source_url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+    "verified": "2026-12-10"
+   },
+   {
+    "country": "CA",
+    "rule": "visa_nationals",
+    "text": "If your passport needs a Canadian visa, you usually need a Canadian transit visa to change planes in Canada. Visa-exempt travellers need an eTA.",
+    "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/apply.html",
+    "verified": "2026-12-10"
+   },
+   {
+    "country": "AE",
+    "rule": "none",
+    "text": "Airside transit at Dubai and Abu Dhabi doesn't need a visa if you stay in the transit area and have an onward ticket.",
+    "verified": "2026-12-10"
+   },
+   {
+    "country": "QA",
+    "rule": "none",
+    "text": "Airside transit at Doha (Hamad) doesn't need a visa if you stay in the transit area.",
+    "verified": "2026-12-10"
+   },
+   {
+    "country": "TR",
+    "rule": "none",
+    "text": "Airside transit at Istanbul doesn't need a visa for most passports if you stay in the transit area.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "schengen_atv": {
+   "text": "In the Schengen area, some passports need an Airport Transit Visa (type A) even to change planes. It's not needed if you hold a valid Schengen/EU visa or residence permit, or a valid US, Canadian or Japanese visa or residence permit.",
+   "common_list": [
+    "AF",
+    "BD",
+    "CD",
+    "ER",
+    "ET",
+    "GH",
+    "IR",
+    "IQ",
+    "NG",
+    "PK",
+    "SO",
+    "LK"
+   ],
+   "national": {
+    "IN": {
+     "needs": [
+      "BE",
+      "CZ",
+      "IT",
+      "NL",
+      "RO"
+     ],
+     "not_needed": {
+      "ES": "Not needed since 4 Mar 2026",
+      "FR": "Not needed since 10 Apr 2026",
+      "DE": "Not needed since 3 Jun 2026"
+     }
+    }
+   },
+   "exempt_with": [
+    {
+     "issuers": [
+      "SCHENGEN",
+      "EU",
+      "US",
+      "CA",
+      "JP"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ]
+    }
+   ],
+   "source_url": "https://uk.diplo.de/uk-en/02/a-transit-requirement-lifted-for-indian-nationals-2774162",
+   "verified": "2026-12-10"
+  }
+ },
+ "cash": {
+  "GB": {
+   "text": "Declare £10,000 or more in cash (or equivalent) when entering or leaving Great Britain to or from a country outside the UK. You can declare online up to 72 hours before.",
+   "url": "https://www.gov.uk/bringing-cash-into-uk"
+  },
+  "IN": {
+   "text": "Declare foreign currency notes over US$5,000, or over US$10,000 in total foreign exchange, to Indian customs. You can carry up to ₹25,000 in Indian rupees in or out.",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=10255"
+  },
+  "EU": {
+   "text": "Declare €10,000 or more in cash when entering or leaving the EU.",
+   "url": "https://www.legislation.gov.uk/eur/2005/1889/article/3"
+  },
+  "US": {
+   "text": "Declare more than US$10,000 in cash (combined) to US Customs when entering or leaving the US.",
+   "url": "https://www.cbp.gov/travel/international-visitors/kbyg/money"
+  },
+  "default": "Most countries ask you to declare cash worth about US$10,000 or more. Check the destination's customs website."
+ },
+ "info": {
+  "GB": [
+   "G",
+   "999 or 112"
+  ],
+  "IE": [
+   "G",
+   "112 or 999"
+  ],
+  "US": [
+   "A, B",
+   "911"
+  ],
+  "CA": [
+   "A, B",
+   "911"
+  ],
+  "MX": [
+   "A, B",
+   "911"
+  ],
+  "IN": [
+   "C, D, M",
+   "112"
+  ],
+  "AE": [
+   "G (also C, D)",
+   "999 police · 998 ambulance"
+  ],
+  "QA": [
+   "G (also D)",
+   "999"
+  ],
+  "OM": [
+   "G",
+   "9999"
+  ],
+  "SA": [
+   "G (also A, B)",
+   "911"
+  ],
+  "BH": [
+   "G",
+   "999"
+  ],
+  "KW": [
+   "G (also C)",
+   "112"
+  ],
+  "TR": [
+   "C, F",
+   "112"
+  ],
+  "GE": [
+   "C, F",
+   "112"
+  ],
+  "AZ": [
+   "C, F",
+   "112"
+  ],
+  "AM": [
+   "C, F",
+   "911 or 112"
+  ],
+  "EG": [
+   "C, F",
+   "122 police · 123 ambulance"
+  ],
+  "MA": [
+   "C, E",
+   "19 police · 15 ambulance"
+  ],
+  "TH": [
+   "A, B, C, O",
+   "191 police · 1669 ambulance"
+  ],
+  "SG": [
+   "G",
+   "999 police · 995 ambulance"
+  ],
+  "MY": [
+   "G",
+   "999"
+  ],
+  "ID": [
+   "C, F",
+   "112"
+  ],
+  "PH": [
+   "A, B, C",
+   "911"
+  ],
+  "VN": [
+   "A, C",
+   "113 police · 115 ambulance"
+  ],
+  "KH": [
+   "A, C, G",
+   "117 police · 119 ambulance"
+  ],
+  "LK": [
+   "D, G, M",
+   "119 police · 1990 ambulance"
+  ],
+  "NP": [
+   "C, D, M",
+   "100 police · 102 ambulance"
+  ],
+  "MV": [
+   "G (also D)",
+   "119 police · 102 ambulance"
+  ],
+  "MU": [
+   "C, G",
+   "999 police · 114 ambulance"
+  ],
+  "JP": [
+   "A, B",
+   "110 police · 119 ambulance"
+  ],
+  "KR": [
+   "C, F",
+   "112 police · 119 ambulance"
+  ],
+  "CN": [
+   "A, C, I",
+   "110 police · 120 ambulance"
+  ],
+  "HK": [
+   "G",
+   "999"
+  ],
+  "TW": [
+   "A, B",
+   "110 police · 119 ambulance"
+  ],
+  "AU": [
+   "I",
+   "000"
+  ],
+  "NZ": [
+   "I",
+   "111"
+  ],
+  "KE": [
+   "G",
+   "999 or 112"
+  ],
+  "ZA": [
+   "M, N (also C, D)",
+   "10111 police · 10177 ambulance"
+  ],
+  "TZ": [
+   "D, G",
+   "112"
+  ],
+  "AL": [
+   "C, F",
+   "112"
+  ],
+  "RS": [
+   "C, F",
+   "192 police · 194 ambulance"
+  ],
+  "RU": [
+   "C, F",
+   "112"
+  ],
+  "UZ": [
+   "C, F",
+   "112"
+  ],
+  "SCHENGEN": [
+   "C, F (Italy also L; Switzerland J)",
+   "112"
+  ]
+ },
+ "embassy": {
+  "IN": {
+   "name": "Indian embassies and consulates abroad",
+   "url": "https://www.mea.gov.in/emergency-no-missionspost",
+   "guide": "https://www.mea.gov.in/guide-to-consular-services-menu.htm"
+  },
+  "GB": {
+   "name": "British embassies and emergency travel documents",
+   "url": "https://www.gov.uk/world/embassies",
+   "guide": "https://www.gov.uk/emergency-travel-document"
+  },
+  "US": {
+   "name": "US embassies and consulates",
+   "url": "https://www.usembassy.gov",
+   "guide": "https://travel.state.gov/content/travel/en/international-travel/emergencies/lost-stolen-passports-abroad.html"
+  }
+ },
+ "wait_times": [
+  {
+   "country": "US",
+   "name": "US visa interview wait times (official tool)",
+   "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html"
+  },
+  {
+   "country": "GB",
+   "name": "UK visa processing times (outside the UK)",
+   "url": "https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk"
+  },
+  {
+   "country": "CA",
+   "name": "Canada processing times (official tool)",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html"
+  },
+  {
+   "country": "AU",
+   "name": "Australia global visa processing times",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times"
+  },
+  {
+   "country": "SCHENGEN",
+   "name": "Schengen: appointment availability is shown on the official visa centre of your main destination (VFS Global, TLScontact or BLS)",
+   "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en"
+  }
+ ],
+ "readiness": [
+  {
+   "id": "purpose",
+   "q": "Is your trip purpose clear, with bookings or an invitation to prove it?",
+   "w": 2,
+   "fix": "Make a day-by-day itinerary with hotel bookings, or get an invitation letter from your host."
+  },
+  {
+   "id": "funds",
+   "q": "Do your bank statements show enough money for the whole trip (see the money calculator)?",
+   "w": 3,
+   "fix": "Use the money calculator below. Show 3–6 months of statements with a steady balance."
+  },
+  {
+   "id": "deposits",
+   "q": "Have you avoided large, unexplained deposits in the last 3 months?",
+   "w": 2,
+   "fix": "If money was added recently, explain where it came from (salary, sale, gift with a letter)."
+  },
+  {
+   "id": "job",
+   "q": "Can you prove your job, business or studies, plus approved leave?",
+   "w": 3,
+   "fix": "Get an employer letter with your role, salary and approved leave dates, or business/student proof."
+  },
+  {
+   "id": "ties",
+   "q": "Do you have strong reasons to return: job, home, family or studies?",
+   "w": 3,
+   "fix": "Add proof such as a tenancy/property papers, family details, or your course dates."
+  },
+  {
+   "id": "history",
+   "q": "Have you travelled abroad before and returned on time?",
+   "w": 1,
+   "fix": "Include old passports and previous visas. A first trip is fine; just make the rest of the file strong."
+  },
+  {
+   "id": "refusal",
+   "q": "Have you never been refused a visa (or, if refused, can you explain what changed)?",
+   "w": 2,
+   "fix": "Always declare past refusals honestly and show what is different now."
+  },
+  {
+   "id": "insurance",
+   "q": "Do you have travel insurance for the whole trip (mandatory for Schengen: €30,000+)?",
+   "w": 2,
+   "fix": "Buy insurance that covers every day of the trip and the whole destination."
+  },
+  {
+   "id": "consistent",
+   "q": "Do names, dates and details match across every document?",
+   "w": 2,
+   "fix": "Check spellings, dates of birth and travel dates match your passport everywhere."
+  },
+  {
+   "id": "early",
+   "q": "Are you applying early enough (at least 4–6 weeks before travel)?",
+   "w": 1,
+   "fix": "Apply as early as allowed: appointments and processing can take weeks."
+  },
+  {
+   "id": "sponsor",
+   "q": "If someone else pays, do you have their letter, ID and bank statements?",
+   "w": 1,
+   "fix": "Get a sponsorship letter, their ID/residence proof and their bank statements."
+  }
+ ]
+}

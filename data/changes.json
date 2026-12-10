@@ -1,0 +1,59 @@
+{
+ "_help": "Add an entry (newest first) whenever you approve a rule change. It appears on the Updates page and in the RSS feed.",
+ "changes": [
+  {
+   "date": "2026-11-23",
+   "countries": [
+    "KR"
+   ],
+   "title": "South Korea extends the K-ETA exemption to 31 Dec 2027",
+   "detail": "Nationals of 22 visa-free countries (incl. US, UK, Canada, Japan, Australia) still don't need a K-ETA.",
+   "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1596082"
+  },
+  {
+   "date": "2026-09-15",
+   "countries": [
+    "TH"
+   ],
+   "title": "Thailand cuts visa-free stays from 60 to 30 days",
+   "detail": "Applies to around 60 countries including India, the UK and the US. Tourism only.",
+   "url": "https://www.ttgasia.com/2026/09/08/thailand-cuts-visa-free-stay-to-30-days-for-60-countries/"
+  },
+  {
+   "date": "2026-07-01",
+   "countries": [
+    "AE"
+   ],
+   "title": "UAE announces UK residence alone will stop qualifying Indians for visa on arrival",
+   "detail": "No start date announced yet. EU residence and US visas/green cards still qualify.",
+   "url": "https://www.mofa.gov.ae/en/Missions/London/Services/Visa-Information"
+  },
+  {
+   "date": "2026-06-03",
+   "countries": [
+    "DE"
+   ],
+   "title": "Germany drops airport transit visa for Indian passports",
+   "detail": "Changing planes at a German airport no longer needs a transit visa if you stay airside.",
+   "url": "https://uk.diplo.de/uk-en/02/a-transit-requirement-lifted-for-indian-nationals-2774162"
+  },
+  {
+   "date": "2026-04-10",
+   "countries": [
+    "FR"
+   ],
+   "title": "France drops airport transit visa for Indian passports",
+   "detail": "For ordinary passports transiting French airports by air only.",
+   "url": "https://discover.passportindex.org/policy-and-regulations/indian-travelers-can-now-transit-through-germany-without-a-visa/"
+  },
+  {
+   "date": "2026-03-04",
+   "countries": [
+    "ES"
+   ],
+   "title": "Spain drops airport transit visa for Indian passports",
+   "detail": "For ordinary passports transiting Spanish airports.",
+   "url": "https://exteriores.gob.es/Embajadas/nuevadelhi/es/Comunicacion/Noticias/Paginas/Articulos/19022026_NOT.aspx"
+  }
+ ]
+}

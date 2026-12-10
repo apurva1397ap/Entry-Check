@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060A14">
+<title>Entry Check: visa rules that count the visas you already hold</title>
+<meta name="claude:search" content="A free, cinematic travel entry toolkit with a dark night-flight design. Check whether you need a visa, eVisa, visa on arrival or travel authorisation from your passport plus the visas and residence permits you hold, with official apply links, steps and documents. Includes a scroll story of routes a residence permit unlocks, a multi-country trip planner with transit checks, family mode, budget calculator, formal invitation and cover letter generators, Schengen 90/180 calculator, expiry reminders, arrival checklists, guides and rule-change updates, in English, Hindi and Gujarati.">
+<meta name="description" content="Check if you need a visa, eVisa or travel authorisation based on your passport and the visas and residence permits you already hold. Official links, steps, documents, trip planner and travel tools.">
+<link rel="alternate" type="application/rss+xml" title="Visa rule changes" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="at-top">
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand magnetic" href="#check"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#04121A"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 00-3 0v5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg></span><span id="site-name">Entry Check</span></a>
+    <nav class="tabs" role="tablist" id="tabs">
+      <span class="nav-ind" aria-hidden="true"></span>
+        <button class="tab active" role="tab" data-tab="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-i18n="nav.check">Check a trip</span></button>
+        <button class="tab" role="tab" data-tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span data-i18n="nav.explore">Where can I go?</span></button>
+        <button class="tab" role="tab" data-tab="trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 000-6H9a3 3 0 010-6h6.5"/></svg><span data-i18n="nav.trip">Trip planner</span></button>
+        <button class="tab" role="tab" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span data-i18n="nav.tools">Tools</span></button>
+        <button class="tab" role="tab" data-tab="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5A2.5 2.5 0 014 20.5z"/></svg><span data-i18n="nav.guides">Guides</span></button>
+        <button class="tab" role="tab" data-tab="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><span data-i18n="nav.updates">Updates</span></button>
+    </nav>
+    <div class="nav-right">
+      <select id="lang" class="lang" aria-label="Language">
+        <option value="en">EN</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option>
+      </select>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mmenu-inner">
+      <button class="tab mtab" data-tab="check" style="--i:0"><span class="mnum">01</span><span data-i18n="nav.check">Check a trip</span></button>
+      <button class="tab mtab" data-tab="explore" style="--i:1"><span class="mnum">02</span><span data-i18n="nav.explore">Where can I go?</span></button>
+      <button class="tab mtab" data-tab="trip" style="--i:2"><span class="mnum">03</span><span data-i18n="nav.trip">Trip planner</span></button>
+      <button class="tab mtab" data-tab="tools" style="--i:3"><span class="mnum">04</span><span data-i18n="nav.tools">Tools</span></button>
+      <button class="tab mtab" data-tab="guides" style="--i:4"><span class="mnum">05</span><span data-i18n="nav.guides">Guides</span></button>
+      <button class="tab mtab" data-tab="updates" style="--i:5"><span class="mnum">06</span><span data-i18n="nav.updates">Updates</span></button>
+  </div>
+  <p class="mmenu-foot">Free · official links · checked daily</p>
+</div>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow reveal-load"><span class="dot"></span>Free · official links · checked daily</span>
+        <h1 data-i18n="hero.title" data-split>Your passport isn't <span class="hl">the whole story.</span></h1>
+        <p class="lead reveal-load" data-i18n="hero.text">The visas and residence permits you already hold can open doors your passport can't: visa-free entry, visas on arrival and faster eVisas. Wherever you're from and wherever you live, see what you can unlock, exactly how to apply and what to fill in before you land, all linked to official sources.</p>
+        <div class="hero-ctas reveal-load">
+          <a class="btn btn-primary magnetic" href="#start" data-scroll><span>Check my trip</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-glass magnetic" href="#explore"><span>Where can I go?</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="parallax" data-depth="18"><svg viewBox="0 0 500 430" id="hero-svg">
+          <defs>
+            <radialGradient id="glb" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#3FD1B5"/><stop offset=".55" stop-color="#0E7C88"/><stop offset="1" stop-color="#0A3556"/></radialGradient>
+            <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity=".35"/></pattern>
+            <clipPath id="gclip"><circle cx="250" cy="225" r="150"/></clipPath>
+            <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020c18" flood-opacity=".45"/></filter>
+          </defs>
+          <circle cx="250" cy="225" r="178" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5"/>
+          <circle cx="250" cy="225" r="205" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1.5" stroke-dasharray="3 9"/>
+          <circle cx="250" cy="225" r="150" fill="url(#glb)" filter="url(#sh)"/>
+          <g clip-path="url(#gclip)">
+            <g class="spin-slow">
+              <path d="M150 150c30-25 70-20 95 0s30 45 5 60-60 5-80 25-50 0-45-30 0-40 25-55z" fill="url(#dots)"/>
+              <path d="M290 110c35-10 70 5 85 30s5 55-25 60-40 30-70 15-25-55 10-105z" fill="url(#dots)"/>
+              <path d="M260 260c30-5 55 15 50 45s-35 50-60 40-35-35-20-60 10-20 30-25z" fill="url(#dots)"/>
+              <path d="M120 270c20-10 45 0 45 20s-25 35-45 25-20-35 0-45z" fill="url(#dots)"/>
+            </g>
+            <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2">
+              <ellipse cx="250" cy="225" rx="150" ry="52"/><ellipse cx="250" cy="225" rx="150" ry="105"/>
+              <ellipse cx="250" cy="225" rx="55" ry="150"/><ellipse cx="250" cy="225" rx="108" ry="150"/><path d="M250 75v300M100 225h300"/>
+            </g>
+          </g>
+          <path id="route" d="M60 300 C 140 110, 330 60, 440 170" fill="none" stroke="#FF8A6B" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" class="dash-move"/>
+          <circle cx="60" cy="300" r="7" fill="#FF6B4A"/><circle cx="60" cy="300" r="14" fill="#FF6B4A" opacity=".25"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>
+          <circle cx="440" cy="170" r="7" fill="#5EEAD4"/><circle cx="440" cy="170" r="14" fill="#5EEAD4" opacity=".25"><animate attributeName="r" values="8;18;8" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+          <g>
+            <path d="M-16 0 L12 -3 L18 0 L12 3 Z M-2 -2 L-8 -15 L-3 -15 L7 -2.5 Z M-2 2 L-8 15 L-3 15 L7 2.5 Z M-13 -1 L-17 -7 L-14 -7 L-9 -1 Z M-13 1 L-17 7 L-14 7 L-9 1 Z" fill="#fff"/>
+            <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="7s" repeatCount="indefinite"/>
+          </g>
+          <g class="float"><g transform="translate(26 318) rotate(-8)" filter="url(#sh)">
+            <rect width="112" height="150" rx="12" fill="#0E5A4C"/><rect x="6" y="6" width="100" height="138" rx="9" fill="none" stroke="#D4B26A" stroke-opacity=".7"/>
+            <circle cx="56" cy="62" r="22" fill="none" stroke="#D4B26A" stroke-width="2"/><path d="M56 40v44M34 62h44M40 48c10 8 22 8 32 0M40 76c10-8 22-8 32 0" stroke="#D4B26A" stroke-width="1.5" fill="none"/>
+            <text x="56" y="112" text-anchor="middle" fill="#E9D49A" font-size="11" font-weight="700" letter-spacing="2" font-family="Plus Jakarta Sans,sans-serif">PASSPORT</text>
+          </g></g>
+          <g class="float d2"><g transform="translate(400 300) rotate(-14)">
+            <circle r="44" fill="#fff" fill-opacity=".06" stroke="#FF8A6B" stroke-width="3" stroke-dasharray="5 4"/><circle r="34" fill="none" stroke="#FF8A6B" stroke-width="1.5"/>
+            <text text-anchor="middle" y="-4" fill="#FFB199" font-size="12" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">VISA</text>
+            <text text-anchor="middle" y="12" fill="#FFB199" font-size="12" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">FREE</text>
+          </g></g>
+          <g class="float d3"><g transform="translate(330 28)" filter="url(#sh)">
+            <rect width="150" height="64" rx="12" fill="#fff"/><path d="M112 0v64" stroke="#E3E8F0" stroke-dasharray="4 4"/>
+            <text x="14" y="26" fill="#0A2540" font-size="17" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">LON</text>
+            <text x="64" y="26" fill="#0FA38A" font-size="14" font-family="Plus Jakarta Sans,sans-serif">✈</text>
+            <text x="78" y="26" fill="#0A2540" font-size="17" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" text-anchor="start">TBS</text>
+            <text x="14" y="47" fill="#6B7A90" font-size="10" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">BOARDING PASS</text>
+            <rect x="122" y="14" width="18" height="36" rx="3" fill="#0FA38A" opacity=".9"/>
+          </g></g>
+        </svg></div></div>
+    </div>
+    <a class="scroll-cue" href="#story" data-scroll aria-label="Scroll to explore"><span class="mouse"><i></i></span><span>Scroll</span></a>
+  </section>
+
+  <div id="hero-features" class="story">
+    <section class="chapter ch-words" id="story" data-progress>
+      <div class="sticky">
+        <span class="kicker">01 · The problem</span>
+        <p class="words" data-words>Your passport says <em>visa required</em>. Your residence permit might say <em>welcome</em>. Most visa checkers only read the passport. We read everything you hold.</p>
+      </div>
+    </section>
+
+    <section class="chapter ch-unlocks" data-progress data-hscroll>
+      <div class="sticky">
+        <div class="unlocks-head">
+          <span class="kicker">02 · One permit, many doors</span>
+          <h2 class="display">Real routes your documents <span class="grad">can unlock</span></h2>
+          <p class="muted">Verified against official sources. Tap a pass to check it for yourself.</p>
+        </div>
+        <div class="track-wrap"><div class="track">
+          <button class="pass spot" data-demo="GE" style="--i:0">
+            <span class="pass-top"><span class="pass-flag">🇬🇪</span><span class="pass-code">GE</span><span class="pass-status s-good">Visa-free</span></span>
+            <span class="pass-name">Georgia</span>
+            <span class="pass-stay">90 days in 180</span>
+            <span class="pass-with"><small>With</small>UK, US or Schengen visa / residence</span>
+            <span class="pass-cta">Check this route →</span>
+          </button>
+          <button class="pass spot" data-demo="RS" style="--i:1">
+            <span class="pass-top"><span class="pass-flag">🇷🇸</span><span class="pass-code">RS</span><span class="pass-status s-good">Visa-free</span></span>
+            <span class="pass-name">Serbia</span>
+            <span class="pass-stay">90 days in 180</span>
+            <span class="pass-with"><small>With</small>UK, US, EU or Schengen visa / residence</span>
+            <span class="pass-cta">Check this route →</span>
+          </button>
+          <button class="pass spot" data-demo="AL" style="--i:2">
+            <span class="pass-top"><span class="pass-flag">🇦🇱</span><span class="pass-code">AL</span><span class="pass-status s-good">Visa-free</span></span>
+            <span class="pass-name">Albania</span>
+            <span class="pass-stay">90 days</span>
+            <span class="pass-with"><small>With</small>Used multi-entry UK, US or Schengen visa · residence</span>
+            <span class="pass-cta">Check this route →</span>
+          </button>
+          <button class="pass spot" data-demo="PH" style="--i:3">
+            <span class="pass-top"><span class="pass-flag">🇵🇭</span><span class="pass-code">PH</span><span class="pass-status s-good">Visa-free</span></span>
+            <span class="pass-name">Philippines</span>
+            <span class="pass-stay">30 days (Indian passports)</span>
+            <span class="pass-with"><small>With</small>US, UK, Schengen, Japan, Canada, Australia or Singapore visa</span>
+            <span class="pass-cta">Check this route →</span>
+          </button>
+          <button class="pass spot" data-demo="MX" style="--i:4">
+            <span class="pass-top"><span class="pass-flag">🇲🇽</span><span class="pass-code">MX</span><span class="pass-status s-good">Visa-free</span></span>
+            <span class="pass-name">Mexico</span>
+            <span class="pass-stay">Up to 180 days</span>
+            <span class="pass-with"><small>With</small>Used multi-entry US, UK, Canada, Japan or Schengen visa · permanent residence</span>
+            <span class="pass-cta">Check this route →</span>
+          </button>
+          <button class="pass spot" data-demo="TR" style="--i:5">
+            <span class="pass-top"><span class="pass-flag">🇹🇷</span><span class="pass-code">TR</span><span class="pass-status s-ok">eVisa</span></span>
+            <span class="pass-name">Türkiye</span>
+            <span class="pass-stay">30 days (Indian passports)</span>
+            <span class="pass-with"><small>With</small>Schengen, US, UK or Irish visa / residence</span>
+            <span class="pass-cta">Check this route →</span>
+          </button>
+          <button class="pass spot" data-demo="TW" style="--i:6">
+            <span class="pass-top"><span class="pass-flag">🇹🇼</span><span class="pass-code">TW</span><span class="pass-status s-ok">Free online TAC</span></span>
+            <span class="pass-name">Taiwan</span>
+            <span class="pass-stay">14 days</span>
+            <span class="pass-with"><small>With</small>Visa or residence from the US, UK, EU, Japan, Korea, Canada, Australia or NZ</span>
+            <span class="pass-cta">Check this route →</span>
+          </button>
+          <button class="pass spot" data-demo="AE" style="--i:7">
+            <span class="pass-top"><span class="pass-flag">🇦🇪</span><span class="pass-code">AE</span><span class="pass-status s-ok">Visa on arrival</span></span>
+            <span class="pass-name">UAE</span>
+            <span class="pass-stay">14 days (Indian passports)</span>
+            <span class="pass-with"><small>With</small>US visa or green card · EU residence</span>
+            <span class="pass-cta">Check this route →</span>
+          </button>
+        </div></div>
+        <div class="hprogress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <section class="chapter ch-how" data-progress>
+      <div class="how-grid">
+        <div class="how-visual"><div class="sticky-mini">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="screen" data-screen="0"><span class="scr-label">Passport</span><span class="scr-big">🇮🇳 India</span><span class="scr-pill">Visa required · Georgia</span></div>
+            <div class="screen" data-screen="1"><span class="scr-label">You also hold</span><span class="scr-big">🇬🇧 UK residence</span><span class="scr-pill good">+ 9 easier countries</span></div>
+            <div class="screen" data-screen="2"><span class="scr-label">Georgia</span><span class="scr-big good">Visa-free ✓</span><span class="scr-pill">90 days · official source</span></div>
+          </div>
+        </div></div>
+        <div class="how-steps">
+          <span class="kicker">03 · How it works</span>
+          <div class="how-step" data-step="0"><span class="how-n">01</span><h3>Start with your passport</h3><p>Pick where you're flying from and the passport you'll travel on. That's what most sites stop at.</p></div>
+          <div class="how-step" data-step="1"><span class="how-n">02</span><h3>Add what you already hold</h3><p>Residence permits, visitor visas, green cards. Even an old multiple-entry visa can change the answer.</p></div>
+          <div class="how-step" data-step="2"><span class="how-n">03</span><h3>Get the answer and the way in</h3><p>Visa-free, eVisa or embassy visa, plus the official apply link, step-by-step guide, documents and arrival forms.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter ch-bento">
+      <div class="bento-head reveal"><span class="kicker">04 · The toolkit</span><h2 class="display">Everything after <span class="grad">"Do I need a visa?"</span></h2></div>
+      <div class="bento">
+        <a class="tile spot t-wide reveal" href="#trip"><span class="t-ico">🗺️</span><h3>Trip planner</h3><p>Several countries, plane changes and the best order to get your visas. Plus family mode.</p><span class="t-route" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
+        <a class="tile spot reveal" href="#tools"><span class="t-ico">🧮</span><h3>Budget</h3><p>Every cost, per person, per day, two currencies.</p></a>
+        <a class="tile spot reveal" href="#guides"><span class="t-ico">✉️</span><h3>Formal letters</h3><p>Invitation and cover letters officers take seriously.</p></a>
+        <a class="tile spot reveal" href="#tools"><span class="t-ico">📅</span><h3>90/180 calculator</h3><p>Never overstay in Schengen.</p></a>
+        <a class="tile spot reveal" href="#guides"><span class="t-ico">🧳</span><h3>Arrival checklist</h3><p>Forms, plugs, emergency numbers, cash rules.</p></a>
+        <a class="tile spot t-wide reveal" href="#updates"><span class="t-ico">🔔</span><h3>Rule changes, live</h3><p>A robot re-reads official pages daily. Follow countries and see what changed since your last visit.</p></a>
+      </div>
+    </section>
+
+    <section class="chapter ch-stats">
+      <div class="stats">
+        <div class="bigstat reveal"><b data-count="199">199</b><span>countries covered</span></div>
+        <div class="bigstat reveal"><b data-count="13">13</b><span>verified residency routes</span></div>
+        <div class="bigstat reveal"><b data-count="43">43</b><span>official apply guides</span></div>
+        <div class="bigstat reveal"><b data-count="94">94</b><span>official links checked daily</span></div>
+      </div>
+    </section>
+
+    <section class="chapter ch-start" id="start">
+      <span class="kicker reveal">05 · Your turn</span>
+      <h2 class="display huge reveal">Where are you <span class="grad">going?</span></h2>
+    </section>
+  </div>
+
+  <div id="followed-banner" class="wrap"></div>
+
+  <div class="wrap panels">
+  <section class="panel" id="panel-check">
+    <form id="check-form" class="card form" autocomplete="off">
+      <div class="grid two">
+        <label><span data-i18n="f.origin">Flying from</span>
+          <select id="origin" required></select>
+        </label>
+        <label><span data-i18n="f.passport">Passport you'll travel on</span>
+          <select id="passport" required></select>
+        </label>
+      </div>
+      <fieldset class="docs">
+        <legend><span data-i18n="f.docs">Other visas or residence permits you hold</span> <span class="muted" data-i18n="f.docsHint">(optional, but this is where the magic is)</span></legend>
+        <div id="docs-check" class="doc-list"></div>
+        <button type="button" class="link-btn" data-add-doc="docs-check" data-i18n="f.addDoc">+ Add a visa or residence permit</button>
+      </fieldset>
+      <div class="grid two">
+        <label><span data-i18n="f.dest">Destination</span>
+          <select id="destination" required></select>
+        </label>
+        <label><span data-i18n="f.date">Travel date</span> <span class="muted" data-i18n="f.dateHint">(optional, used to check document validity)</span>
+          <input type="date" id="travel-date">
+        </label>
+      </div>
+      <button class="primary" type="submit" data-i18n="f.checkBtn">Check what I need</button>
+    </form>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section class="panel hidden" id="panel-explore">
+    <header class="page-head"><span class="kicker">Explore</span><h2 class="display">Where can <span class="grad">I go?</span></h2><p class="muted">Every country your passport and documents unlock, at a glance.</p></header>
+    <form id="explore-form" class="card form" autocomplete="off">
+      <label><span data-i18n="f.passport">Passport you'll travel on</span>
+        <select id="passport-x" required></select>
+      </label>
+      <fieldset class="docs">
+        <legend data-i18n="f.docs">Other visas or residence permits you hold</legend>
+        <div id="docs-explore" class="doc-list"></div>
+        <button type="button" class="link-btn" data-add-doc="docs-explore" data-i18n="f.addDoc">+ Add a visa or residence permit</button>
+      </fieldset>
+      <button class="primary" type="submit" data-i18n="f.exploreBtn">Show me everywhere I can go</button>
+    </form>
+    <div id="explore-result" aria-live="polite"></div>
+  </section>
+
+  <section class="panel hidden" id="panel-trip"></section>
+  <section class="panel hidden" id="panel-tools"></section>
+  <section class="panel hidden" id="panel-guides"></section>
+  <section class="panel hidden" id="panel-updates"></section>
+
+
+    <section class="trust card reveal">
+      <h2 data-i18n="trust.title">How we keep this accurate</h2>
+      <ul>
+        <li data-i18n="trust.1"><strong>Verified rules</strong> (marked ✓) were checked by hand against an official source, and each shows the date it was last checked.</li>
+        <li data-i18n="trust.2">Our update agent re-reads those official pages every day, applies changes it can prove word-for-word from the official text, fixes moved links, and sends bigger changes to a person to review.</li>
+        <li data-i18n="trust.3">Everything else comes from an open global dataset. It's marked "general data", so confirm it on the official link.</li>
+      </ul>
+      <p class="muted small" data-i18n="trust.legal">This is free general information, not legal or immigration advice. Rules change and the final decision is always the border officer's and the airline's. Check the official source before you book.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-word" aria-hidden="true">Entry Check</div>
+  <div class="wrap foot-row muted small">
+    <span>General data: <a href="https://github.com/imorte/passport-index-data" rel="noopener">Passport Index dataset</a> (MIT). Flags: <a href="https://github.com/twitter/twemoji" rel="noopener">Twemoji</a> (CC-BY 4.0). Verified rules: our own checks of official sources. <a href="feed.xml">RSS</a></span>
+    <span id="data-dates"></span>
+  </div>
+</footer>
+
+<template id="doc-row">
+  <div class="doc-row">
+    <select class="doc-country" aria-label="Issued by"></select>
+    <select class="doc-kind" aria-label="Type">
+      <option value="visa">Visitor / tourist visa</option>
+      <option value="residence">Residence permit (work, study, spouse, BRP/eVisa)</option>
+      <option value="pr">Permanent residence (ILR, Green Card, PR)</option>
+    </select>
+    <button type="button" class="remove" aria-label="Remove">×</button>
+    <div class="doc-extra">
+      <label class="tiny"><input type="checkbox" class="doc-multi"> Multiple-entry</label>
+      <label class="tiny"><input type="checkbox" class="doc-used"> Used at least once</label>
+      <label class="tiny exp">Expires <input type="date" class="doc-expiry"></label>
+    </div>
+  </div>
+</template>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/tools.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

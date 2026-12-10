@@ -1,0 +1,732 @@
+{
+ "_help": "How to apply, per destination. 'countries' maps an ISO-2 code (or SCHENGEN) to a list of routes. A route is used when the answer's status is in its 'for' list (VR = visa before travel, EV = eVisa, VOA = visa on arrival, ETA = travel authorisation). Steps/documents not given fall back to 'generic'. Only ever use official government links.",
+ "generic": {
+  "EV": {
+   "steps": [
+    "Open the official website (button above). Check the address bar carefully: look-alike sites charge extra fees.",
+    "Check you're eligible: choose your passport nationality and visa type (usually 'tourist').",
+    "Scan your documents (see the checklist) as clear photos or PDFs.",
+    "Fill in the online form exactly as written in your passport.",
+    "Pay the fee online by card and save the receipt and application number.",
+    "Wait for the approval email. Apply at least 1–2 weeks before travel.",
+    "Print the approved eVisa and carry it with your passport."
+   ],
+   "documents": [
+    "Passport valid for at least 6 months, with blank pages",
+    "Recent passport-style photo (digital)",
+    "Scan of your passport photo page",
+    "Return or onward flight booking",
+    "Hotel booking or address where you'll stay",
+    "Debit/credit card to pay the fee"
+   ]
+  },
+  "VR": {
+   "steps": [
+    "Find out where to apply: usually the embassy, consulate or official visa centre for the country where you live (not necessarily your passport country).",
+    "Fill in the official application form online.",
+    "Gather your documents using the checklist below and the official checklist link.",
+    "Pay the visa fee and book an appointment.",
+    "Attend the appointment: give fingerprints and photo, and an interview if required.",
+    "Track your application. Don't book non-refundable travel until the visa is approved.",
+    "Collect your passport and check that the visa's name, dates and number of entries are correct."
+   ],
+   "documents": [
+    "Passport valid for at least 6 months beyond your trip, with 2 blank pages",
+    "Completed application form and confirmation page",
+    "Recent passport photos to the country's size rules",
+    "Bank statements for the last 3–6 months showing enough money for the trip",
+    "Proof of job or studies: employer letter with approved leave, payslips, or tax returns (self-employed)",
+    "Return flight booking and hotel bookings or a day-by-day itinerary",
+    "Travel insurance covering the whole trip",
+    "Invitation letter plus the host's ID or residence proof (if visiting friends or family)",
+    "Copy of your residence permit (if you live outside your passport country)",
+    "Previous visas and old passports, if you have them",
+    "A short cover letter explaining your trip and who pays for it"
+   ]
+  },
+  "VOA": {
+   "steps": [
+    "Check that you qualify for a visa on arrival on the official website before you fly.",
+    "Pack the documents below in your hand luggage. Airlines may check them at check-in.",
+    "On arrival, follow signs for 'Visa on Arrival' before passport control.",
+    "Fill in the form, pay the fee (often cash in US dollars or local currency) and get the visa stamped.",
+    "Go through immigration with your passport and new visa."
+   ],
+   "documents": [
+    "Passport valid for at least 6 months",
+    "Return or onward ticket",
+    "Hotel booking or address",
+    "Proof of funds (cards or cash)",
+    "Visa fee (carry cash in USD as a backup)",
+    "1–2 passport photos",
+    "Any document that makes you eligible (e.g. your residence permit)"
+   ]
+  },
+  "ETA": {
+   "steps": [
+    "Apply on the official website (button above) before you fly, usually at least 72 hours before.",
+    "Enter your passport details exactly. The authorisation is linked to that passport.",
+    "Pay the fee, if there is one, online.",
+    "Wait for approval by email and keep a copy.",
+    "Travel with the same passport you used to apply."
+   ],
+   "documents": [
+    "Passport you will travel on",
+    "Email address",
+    "Card for payment (if there is a fee)",
+    "Trip details (dates, address)"
+   ]
+  },
+  "VF": {
+   "steps": [],
+   "documents": [
+    "Passport valid for at least 6 months",
+    "Return or onward ticket",
+    "Proof of where you'll stay",
+    "Proof of enough money for the trip",
+    "Any document that makes you eligible (e.g. residence permit or visa)"
+   ]
+  }
+ },
+ "countries": {
+  "GB": [
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "UK Standard Visitor visa",
+    "apply_url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
+    "info_url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents",
+    "steps": [
+     "Apply online on GOV.UK (you can save and finish later).",
+     "Pay the fee online.",
+     "Book and attend a visa application centre appointment for fingerprints and photo.",
+     "Upload or hand in your supporting documents.",
+     "Wait for a decision, then collect your passport or check your eVisa."
+    ],
+    "fee": "£135 (up to 6 months)",
+    "when": "Earliest 3 months before you travel",
+    "documents": [
+     "Passport",
+     "Bank statements showing where your money comes from",
+     "Payslips and employer letter (or business/tax documents)",
+     "Travel plan and where you'll stay",
+     "Invitation letter and host's documents (if visiting someone)"
+    ],
+    "checklist_url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents",
+    "verified": "2026-12-10"
+   }
+  ],
+  "US": [
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "US Visitor visa (B1/B2)",
+    "apply_url": "https://ceac.state.gov/genniv/",
+    "info_url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+    "steps": [
+     "Fill in Form DS-160 online and print the confirmation page with the barcode.",
+     "Pay the visa fee.",
+     "Create a profile on your country's US visa appointment site (follow the link from the US embassy website) and book your interview.",
+     "Attend the interview with your documents.",
+     "Get your passport back with the visa, then check it."
+    ],
+    "where": "Apply at the US embassy or consulate in the country where you live. Interview wait times can be long, so apply early.",
+    "documents": [
+     "Passport",
+     "DS-160 confirmation page",
+     "Fee payment receipt and appointment letter",
+     "Photo to US visa photo rules",
+     "Evidence of ties to home: job, property, family",
+     "Bank statements and proof of income",
+     "Note: an invitation letter is not needed"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "CA": [
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "Canada Visitor visa",
+    "apply_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+    "info_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/steps-apply-visitor-visa.html",
+    "steps": [
+     "Check the document list for your situation on the official page.",
+     "Create an IRCC Portal account, fill in the form and upload documents.",
+     "Pay the visa fee and the biometrics fee.",
+     "Book and give fingerprints and photo (biometrics) at a visa application centre.",
+     "Wait for a decision in your account. If approved, send your passport for the visa."
+    ],
+    "documents": [
+     "Passport",
+     "Digital photo",
+     "Proof of funds (bank statements)",
+     "Travel itinerary",
+     "Proof of job or studies and ties to home",
+     "Invitation letter (if visiting family/friends)"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "AU": [
+   {
+    "for": [
+     "VR",
+     "EV"
+    ],
+    "name": "Australia Visitor visa (subclass 600)",
+    "apply_url": "https://online.immi.gov.au/lusc/login",
+    "info_url": "https://immi.homeaffairs.gov.au/check-twice-submit-once/visitor-visa",
+    "steps": [
+     "Create an ImmiAccount.",
+     "Choose New application → Visitor → Visitor Visa (600).",
+     "Fill in the form and upload all documents (translated into English if needed).",
+     "Pay the visa fee online.",
+     "Give biometrics if asked, then wait for the decision by email."
+    ],
+    "documents": [
+     "Passport",
+     "Bank statements and income proof",
+     "Employer letter / leave approval",
+     "Travel plan",
+     "Invitation letter (if visiting someone)",
+     "English translations of any non-English documents"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "NZ": [
+   {
+    "for": [
+     "VR",
+     "EV"
+    ],
+    "name": "New Zealand Visitor visa",
+    "apply_url": "https://www.immigration.govt.nz",
+    "info_url": "https://www.immigration.govt.nz",
+    "verified": "2026-12-10"
+   }
+  ],
+  "SCHENGEN": [
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "Schengen short-stay visa (type C)",
+    "apply_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
+    "info_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
+    "steps": [
+     "Pick the country where you'll stay longest (your 'main destination').",
+     "Open that country's embassy website in the country where you live and find its official visa centre.",
+     "Fill in the application form and book an appointment.",
+     "Buy travel medical insurance (at least €30,000 cover, valid in all Schengen countries).",
+     "Attend the appointment with documents, fingerprints and fee.",
+     "Wait for the decision. Don't apply through the wrong country, or you may be refused."
+    ],
+    "fee": "€90 adults, €45 children 6–12, plus the visa centre's service fee",
+    "where": "Apply to the embassy, consulate or official visa centre of the country where you'll spend the most time, in the country where you live. One visa covers all 29 Schengen countries.",
+    "documents": [
+     "Passport issued within 10 years, valid 3+ months after you leave, with 2 blank pages",
+     "Application form and photo",
+     "Travel medical insurance: €30,000+ cover, valid in all Schengen countries",
+     "Flight bookings and hotel bookings for the whole trip",
+     "Bank statements (usually 3–6 months)",
+     "Employer letter with approved leave, or business/student proof",
+     "Residence permit valid 3+ months after the trip (if applying from a country you're not a citizen of)"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "FR": [
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "France Schengen visa (France-Visas)",
+    "apply_url": "https://france-visas.gouv.fr",
+    "info_url": "https://france-visas.gouv.fr",
+    "verified": "2026-12-10"
+   }
+  ],
+  "JP": [
+   {
+    "for": [
+     "VR",
+     "EV"
+    ],
+    "name": "Japan visa / JAPAN eVISA",
+    "apply_url": "https://www.mofa.go.jp/j_info/visit/visa/visaonline.html",
+    "info_url": "https://www.mofa.go.jp/j_info/visit/visa/visaonline.html",
+    "where": "It depends where you live. Residents of some countries apply online themselves on the JAPAN eVISA site. Residents of India apply through the Japan Visa Application Centre (VFS Global) for their state and get an eVISA. Check the official page for your country of residence.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "SG": [
+   {
+    "for": [
+     "VR",
+     "EV"
+    ],
+    "name": "Singapore entry visa (e-Visa)",
+    "apply_url": "https://www.ica.gov.sg",
+    "info_url": "https://new-delhi.mfa.gov.sg/consular-services/visa-information/",
+    "steps": [
+     "Fill in and sign Form 14A.",
+     "Take your documents to an authorised visa agent listed on the Singapore embassy/consulate website (or ask a local contact in Singapore).",
+     "The agent submits it online. Processing is usually 3–5 working days.",
+     "Print the e-Visa the agent gives you.",
+     "Fill in the SG Arrival Card within 3 days before arrival."
+    ],
+    "where": "You can't apply yourself. An authorised visa agent of the Singapore mission where you live, or a local contact in Singapore (citizen/PR), submits it online for you.",
+    "documents": [
+     "Form 14A, signed",
+     "Photo 35mm × 45mm, taken in the last 3 months",
+     "Passport valid for at least 6 months",
+     "Return ticket and hotel booking",
+     "Bank statements / income proof (agents may ask)"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "KR": [
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "South Korea short-term visa (C-3)",
+    "apply_url": "https://www.visa.go.kr",
+    "info_url": "https://www.visa.go.kr",
+    "steps": [
+     "Check visa type and document list for your visa centre.",
+     "Fill in and print the e-Form on the Korea Visa Portal.",
+     "Submit the form, passport and documents at the visa application centre.",
+     "Track your application on the Korea Visa Portal.",
+     "Before flying, fill in the free Korea e-Arrival Card."
+    ],
+    "where": "Indian nationals fill in the e-Form on the Korea Visa Portal, then submit at the Korea Visa Application Centre (KVAC/VFS). Residents of other countries apply through the Korean embassy there.",
+    "documents": [
+     "Passport (6+ months valid)",
+     "Recent photo",
+     "Printed e-Form",
+     "Bank statement for the last 6 months",
+     "Flight tickets, hotel booking and itinerary"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "CN": [
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "China visa",
+    "apply_url": "https://www.visaforchina.cn",
+    "info_url": "https://consular.mfa.gov.cn/VISA/",
+    "steps": [
+     "Register on the visa centre (or consular) website for your city.",
+     "Fill in the online application form (COVA) and upload your documents.",
+     "Wait for the online review.",
+     "Take your passport and printed documents to the visa centre and pay the fee.",
+     "Collect your passport when it's ready."
+    ],
+    "where": "Most countries use the Chinese Visa Application Service Centre (visaforchina.cn). Some embassies (e.g. in the US) use the Chinese consular site instead. China has no eVisa, and you'll still hand in your passport once.",
+    "documents": [
+     "Passport (6+ months valid, blank pages)",
+     "Online application form confirmation",
+     "Photo to Chinese visa rules",
+     "Flight and hotel bookings or invitation letter",
+     "Residence permit (if applying outside your passport country)"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "AE": [
+   {
+    "for": [
+     "EV",
+     "VR"
+    ],
+    "name": "UAE tourist visa",
+    "apply_url": "https://smartservices.icp.gov.ae",
+    "info_url": "https://gdrfad.gov.ae/en/node/13973",
+    "where": "Apply online through the UAE's official ICP smart services or GDRFA Dubai, or through your airline (Emirates, flydubai, Etihad and Air Arabia offer visa services to their passengers), or a UAE hotel.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "SA": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Saudi tourist eVisa",
+    "apply_url": "https://visa.visitsaudi.com",
+    "verified": "2026-12-10"
+   }
+  ],
+  "OM": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Oman eVisa",
+    "apply_url": "https://evisa.rop.gov.om",
+    "verified": "2026-12-10"
+   }
+  ],
+  "BH": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Bahrain eVisa",
+    "apply_url": "https://www.evisa.gov.bh",
+    "verified": "2026-12-10"
+   }
+  ],
+  "KW": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Kuwait eVisa",
+    "apply_url": "https://kuwaitvisa.moi.gov.kw",
+    "verified": "2026-12-10"
+   }
+  ],
+  "TR": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Türkiye e-Visa",
+    "apply_url": "https://www.evisa.gov.tr",
+    "verified": "2026-12-10"
+   },
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "Türkiye sticker visa (via embassy)",
+    "apply_url": "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514",
+    "where": "If you're not eligible for the e-Visa, apply for a sticker visa through the Turkish embassy or its visa centre where you live.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "TH": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Thailand e-Visa",
+    "apply_url": "https://www.thaievisa.go.th",
+    "steps": [
+     "Create an account on thaievisa.go.th.",
+     "Fill in the application form.",
+     "Upload supporting documents.",
+     "Pay the visa fee.",
+     "Wait for the result by email (allow a few weeks), then print the e-Visa.",
+     "Also fill in the free Thailand Digital Arrival Card (TDAC) within 3 days before arrival."
+    ],
+    "where": "Needed only if you can't enter visa-free, or want to stay longer than the visa-free period. All Thai visa applications are made on this official site.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "VN": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Vietnam e-Visa",
+    "apply_url": "https://evisa.gov.vn",
+    "note": "Fee is not refunded if refused. Only evisa.gov.vn and thithucdientu.gov.vn are official.",
+    "processing": "Usually 5–30 working days",
+    "verified": "2026-12-10"
+   }
+  ],
+  "LK": [
+   {
+    "for": [
+     "ETA",
+     "EV",
+     "VOA"
+    ],
+    "name": "Sri Lanka ETA",
+    "apply_url": "https://eta.gov.lk",
+    "steps": [
+     "Apply on the official website (button above) before you fly, usually at least 72 hours before.",
+     "Enter your passport details exactly. The authorisation is linked to that passport.",
+     "Pay the fee, if there is one, online.",
+     "Wait for approval by email and keep a copy.",
+     "Travel with the same passport you used to apply."
+    ],
+    "documents": [
+     "Passport you will travel on",
+     "Email address",
+     "Card for payment (if there is a fee)",
+     "Trip details (dates, address)"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "ID": [
+   {
+    "for": [
+     "VOA",
+     "EV"
+    ],
+    "name": "Indonesia e-Visa / e-VOA",
+    "apply_url": "https://evisa.imigrasi.go.id",
+    "note": "You can buy the visa on arrival online in advance to skip the queue. Also fill in the All Indonesia arrival card.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "KH": [
+   {
+    "for": [
+     "VOA",
+     "EV"
+    ],
+    "name": "Cambodia e-Visa",
+    "apply_url": "https://www.evisa.gov.kh",
+    "note": "evisa.gov.kh is Cambodia's only official e-visa site.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "EG": [
+   {
+    "for": [
+     "EV",
+     "VOA"
+    ],
+    "name": "Egypt e-Visa",
+    "apply_url": "https://visa2egypt.gov.eg",
+    "verified": "2026-12-10"
+   }
+  ],
+  "KE": [
+   {
+    "for": [
+     "ETA"
+    ],
+    "name": "Kenya eTA",
+    "apply_url": "https://etakenya.go.ke",
+    "steps": [
+     "Apply on the official website (button above) before you fly, usually at least 72 hours before.",
+     "Enter your passport details exactly. The authorisation is linked to that passport.",
+     "Pay the fee, if there is one, online.",
+     "Wait for approval by email and keep a copy.",
+     "Travel with the same passport you used to apply."
+    ],
+    "documents": [
+     "Passport you will travel on",
+     "Email address",
+     "Card for payment (if there is a fee)",
+     "Trip details (dates, address)"
+    ],
+    "verified": "2026-12-10"
+   }
+  ],
+  "GE": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Georgia e-Visa",
+    "apply_url": "https://www.evisa.gov.ge",
+    "note": "Not needed if you qualify visa-free with a recognised visa or residence permit.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "AZ": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Azerbaijan e-Visa (ASAN Visa)",
+    "apply_url": "https://evisa.gov.az",
+    "verified": "2026-12-10"
+   }
+  ],
+  "RU": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Russia unified e-Visa",
+    "apply_url": "https://evisa.kdmid.ru",
+    "verified": "2026-12-10"
+   }
+  ],
+  "MY": [
+   {
+    "for": [
+     "EV",
+     "VR"
+    ],
+    "name": "Malaysia eVisa",
+    "apply_url": "https://malaysiavisa.imi.gov.my",
+    "verified": "2026-12-10"
+   }
+  ],
+  "PH": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Philippines eVisa",
+    "apply_url": "https://evisa.gov.ph",
+    "note": "Only needed if you don't qualify for visa-free entry.",
+    "verified": "2026-12-10"
+   }
+  ],
+  "MA": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Morocco e-Visa",
+    "apply_url": "https://www.acces-maroc.ma",
+    "verified": "2026-12-10"
+   }
+  ],
+  "UZ": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Uzbekistan e-Visa",
+    "apply_url": "https://e-visa.gov.uz",
+    "verified": "2026-12-10"
+   }
+  ],
+  "MM": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Myanmar e-Visa",
+    "apply_url": "https://evisa.moip.gov.mm",
+    "verified": "2026-12-10"
+   }
+  ],
+  "LA": [
+   {
+    "for": [
+     "EV",
+     "VOA"
+    ],
+    "name": "Laos e-Visa",
+    "apply_url": "https://laoevisa.gov.la",
+    "verified": "2026-12-10"
+   }
+  ],
+  "MN": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Mongolia e-Visa",
+    "apply_url": "https://evisa.mn",
+    "verified": "2026-12-10"
+   }
+  ],
+  "ET": [
+   {
+    "for": [
+     "EV",
+     "VOA"
+    ],
+    "name": "Ethiopia e-Visa",
+    "apply_url": "https://www.evisa.gov.et",
+    "verified": "2026-12-10"
+   }
+  ],
+  "TZ": [
+   {
+    "for": [
+     "EV",
+     "VOA"
+    ],
+    "name": "Tanzania e-Visa",
+    "apply_url": "https://visa.immigration.go.tz",
+    "verified": "2026-12-10"
+   }
+  ],
+  "RW": [
+   {
+    "for": [
+     "EV",
+     "VOA"
+    ],
+    "name": "Rwanda visa (Irembo)",
+    "apply_url": "https://irembo.gov.rw",
+    "verified": "2026-12-10"
+   }
+  ],
+  "UG": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Uganda e-Visa",
+    "apply_url": "https://visas.immigration.go.ug",
+    "verified": "2026-12-10"
+   }
+  ],
+  "ZM": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Zambia e-Visa",
+    "apply_url": "https://eservices.zambiaimmigration.gov.zm",
+    "verified": "2026-12-10"
+   }
+  ],
+  "ZA": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "South Africa eVisa",
+    "apply_url": "https://ehome.dha.gov.za",
+    "verified": "2026-12-10"
+   }
+  ],
+  "PK": [
+   {
+    "for": [
+     "EV"
+    ],
+    "name": "Pakistan online visa",
+    "apply_url": "https://visa.nadra.gov.pk",
+    "verified": "2026-12-10"
+   }
+  ],
+  "IN": [
+   {
+    "for": [
+     "EV",
+     "VR"
+    ],
+    "name": "India e-Visa",
+    "apply_url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+    "verified": "2026-12-10"
+   }
+  ],
+  "MX": [
+   {
+    "for": [
+     "VR"
+    ],
+    "name": "Mexico visitor visa (via embassy)",
+    "apply_url": "https://embamex.sre.gob.mx/india/en/consulares/traveling-to-mexico",
+    "where": "Apply at the Mexican embassy or consulate where you live, but first check whether a US, UK, Canada, Japan or Schengen visa or permanent residence lets you skip the visa.",
+    "verified": "2026-12-10"
+   }
+  ]
+ }
+}

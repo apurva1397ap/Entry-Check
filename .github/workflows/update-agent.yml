@@ -1,0 +1,33 @@
+name: Daily update agent
+on:
+  schedule:
+    - cron: "17 6 * * *"   # every day at 06:17 UTC
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update-agent
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read official pages, update rules, fix moved links
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AGENT_MODE: ${{ vars.AGENT_MODE || 'safe' }}
+        run: python scripts/agent.py
+      - name: Save the agent's work
+        run: |
+          git config user.name "entry-check-agent"
+          git config user.email "entry-check-agent@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nothing to save"; exit 0; fi
+          UPDATED=$(python3 -c "import json;r=json.load(open('data/agent_log.json'))['runs'][0];print(len(r['updated']))")
+          git commit -m "Update agent: $UPDATED rule update(s), daily check $(date -u +%F)"
+          git push
