@@ -55,10 +55,10 @@ def slug(url):
 def apply_links():
     """Every 'apply' or form link shown on the site, so we can spot dead links."""
     links = set()
-    for f in ("apply.json", "forms.json", "rules.json", "travel.json"):
+    for f in ("apply.json", "forms.json", "rules.json", "travel.json", "vac.json"):
         path = DATA / f
         if not path.exists(): continue
-        for u in re.findall(r'"(?:apply_url|url|info_url|checklist_url|guide|source_url)":\s*"(https?://[^"]+)"', path.read_text()):
+        for u in re.findall(r'"(?:apply_url|url|info_url|checklist_url|guide|source_url|book_url)":\s*"(https?://[^"]+)"', path.read_text()):
             links.add(u)
     return sorted(links)
 

@@ -34,7 +34,8 @@ const SITE_NAME = "Entry Check";
     const [base, rules, forms, apply, travel, changes, reports] = await Promise.all(
       ["base", "rules", "forms", "apply", "travel", "changes", "reports"].map((n) => get(`data/${n}.json`)));
     const agent = await get("data/agent_log.json").catch(() => ({ runs: [] }));
-    return { base, rules, forms, apply, travel, changes, reports, agent };
+    const vac = await get("data/vac.json").catch(() => ({ providers: {}, centres: {} }));
+    return { base, rules, forms, apply, travel, changes, reports, agent, vac };
   }
   let D;
   try { D = await loadData(); } catch (e) {
@@ -279,7 +280,30 @@ const SITE_NAME = "Entry Check";
     return { key, route, steps: (route && route.steps) || g.steps, documents: (route && route.documents) || g.documents };
   }
 
-  function renderApply(dest, status, top, docs) {
+  // Where to hand in documents and give fingerprints (VFS Global, TLScontact, BLS...).
+  function vacBox(dest, residence) {
+    const V = D.vac || { providers: {}, centres: {} };
+    const byDest = V.centres[dest] || {};
+    const c = byDest[residence] || byDest["*"];
+    const where = residence ? ` in ${esc(nameIn(residence))}` : "";
+    if (!c) {
+      const sch = GROUPS.SCHENGEN.includes(dest);
+      return `<div class="vac"><div class="vac-top"><span class="vac-ico">🏢</span><div><strong>Your appointment${where}</strong>
+        <p class="small">Most embassies don't take visa applications at the front desk. You book an appointment at their official <b>visa application centre</b>, often run by a company like VFS Global, TLScontact or BLS International, to hand in documents and give fingerprints.${sch ? " Each Schengen country picks its own company, and it can differ from country to country." : ""}</p>
+        <p class="small">We haven't verified which company ${esc(name(dest))} uses${where} yet. Open the <b>${esc(name(dest))} embassy or consulate website for where you live</b> and use only the booking link it gives.</p></div></div>
+        <p class="vac-warn small">⚠ Only book through the link on the official embassy website. The only charges are the visa fee and the centre's own service fee. Never pay an agent or a website selling "guaranteed slots".</p></div>`;
+    }
+    const pv = c.provider ? V.providers[c.provider] : null;
+    const host = (u) => u.replace(/^https?:\/\//, "").split("/")[0];
+    return `<div class="vac"><div class="vac-top"><span class="vac-ico">🏢</span><div>
+        <strong>Your appointment${where}${pv ? `: ${esc(pv.name)}` : ""}</strong>
+        <p class="small">${pv ? `${esc(name(dest))} uses <b>${esc(pv.name)}</b> as its official visa application centre${where}. That's where you hand in your documents and give fingerprints and a photo. ` : ""}<b>Where:</b> ${esc(c.cities)}.</p>
+        ${c.note ? `<p class="small">${esc(c.note)}</p>` : ""}</div></div>
+      <div class="vac-links">${c.book_url ? `<a class="ghost" href="${esc(c.book_url)}" target="_blank" rel="noopener">Book / find your centre ↗</a>` : ""}<a class="link-btn" href="${esc(c.source_url)}" target="_blank" rel="noopener">Official embassy page (${esc(host(c.source_url))})</a></div>
+      <p class="vac-warn small">⚠ Book only through the official links. The only charges are the visa fee and the centre's own service fee. Never pay an agent or a website selling "guaranteed slots". · Checked ${fmtDate(c.verified)}</p></div>`;
+  }
+
+  function renderApply(dest, status, top, docs, residence) {
     const rule = top ? top.rule : null;
     const ag = applyGuide(dest, status, rule);
     const holdDoc = top ? top.match.doc : null;
@@ -306,6 +330,7 @@ const SITE_NAME = "Entry Check";
       const q = encodeURIComponent(`Visa policy of ${name(dest)}`);
       html += `<div class="warn">We haven't verified the official application website for ${esc(name(dest))} yet. Look for the <strong>embassy or consulate of ${esc(name(dest))} in the country where you live</strong>, or an address ending in a government domain (like .gov or .gouv). Wikipedia's <a href="https://en.wikipedia.org/w/index.php?search=${q}" target="_blank" rel="noopener">Visa policy of ${esc(name(dest))}</a> page usually links to it.</div>`;
     }
+    if (ag.key === "VR") html += vacBox(dest, residence);
     if (ag.steps.length) html += `<h4 class="sub">${T("ui.steps", "Step by step")}</h4><ol class="steps">${ag.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
     html += `<h4 class="sub">${T("ui.docs", "Documents you'll need")}</h4><ul class="checklist">${[...extraDocs, ...dedupe(ag.documents)].map((d) => `<li>${esc(d)}</li>`).join("")}</ul>`;
     html += `<p class="muted small">Requirements can differ by embassy. Always follow the official checklist for where you apply. Never pay a website that isn't the government's own (or its official visa centre) for a free form.</p></section>`;
@@ -406,7 +431,9 @@ const SITE_NAME = "Entry Check";
     }
 
     const final = ev.top ? ev.top.rule.result : ev.bStatus;
-    if (final !== "NA") html += `<div class="card apply-card">${renderApply(dest, final, ev.top, docs)}</div>`;
+    const resDoc = (docs || []).find((d) => d && (d.kind === "residence" || d.kind === "pr") && d.country !== dest);
+    const residence = resDoc ? resDoc.country : (origin || passport);
+    if (final !== "NA") html += `<div class="card apply-card">${renderApply(dest, final, ev.top, docs, residence)}</div>`;
     const fs = formsFor(dest, passport, final, docs);
     if (fs.length) {
       html += `<h3 class="section">${T("ui.forms", "Forms to fill in before you land")}</h3><div class="forms">` + fs.map((f) => `

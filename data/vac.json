@@ -1,0 +1,47 @@
+{
+ "_help": "Where to hand in documents and give fingerprints (the visa application centre, VAC). Keyed by destination code, then by the country the traveller applies from (usually where they live). Every entry must cite the destination government's own page ('source_url'). 'book_url' is the provider page the official site links to. If a pair isn't listed, the site shows general advice instead. The daily agent link-checks these URLs.",
+ "providers": {
+  "VFS": {"name": "VFS Global", "site": "https://www.vfsglobal.com"},
+  "TLS": {"name": "TLScontact", "site": "https://www.tlscontact.com"},
+  "BLS": {"name": "BLS International", "site": "https://www.blsinternational.com"}
+ },
+ "centres": {
+  "FR": {
+   "GB": {"provider": "TLS", "cities": "London, Manchester or Edinburgh (any UK resident can use any of the three)", "note": "Fill in the form on France-Visas first, then book your TLScontact appointment.", "source_url": "https://france-visas.gouv.fr/en/royaume-uni", "verified": "2026-12-11"},
+   "IN": {"provider": "VFS", "cities": "VFS Global France centres across India (e.g. New Delhi, Mumbai, Kolkata, Bengaluru, Chennai, Pune, Kochi, Goa)", "note": "Fill in the form on France-Visas first, then book at VFS Global.", "source_url": "https://www.france-visas.gouv.fr/en/inde", "verified": "2026-12-11"}
+  },
+  "DE": {
+   "GB": {"provider": "TLS", "cities": "London or Manchester if you live in England, Wales or Northern Ireland; Edinburgh if you live in Scotland", "note": "All short-stay (C) visas go through TLScontact. Your address decides the centre.", "book_url": "https://visas-de.tlscontact.com/visa/gb/gbLON2de/home", "source_url": "https://uk.diplo.de/uk-en/02/visa", "verified": "2026-12-11"},
+   "IN": {"provider": "VFS", "cities": "Any VFS Global centre in India, whatever state you live in", "note": "Schengen applications from all Indian centres are decided by the German Consulate in Mumbai.", "book_url": "https://visa.vfsglobal.com/one-pager/germany/india/new-delhi/english/", "source_url": "https://india.diplo.de/in-en/service/-/2564504", "verified": "2026-12-11"}
+  },
+  "IT": {
+   "GB": {"provider": "VFS", "cities": "London or Manchester (England and Wales); Edinburgh (Scotland and Northern Ireland)", "note": "Appointments are only through VFS Global, which adds a service charge.", "book_url": "https://visa.vfsglobal.com/gbr/en/ita", "source_url": "https://conslondra.esteri.it/en/?p=477", "verified": "2026-12-11"},
+   "IN": {"provider": "VFS", "cities": "VFS Global Italy centres. Your state decides which Italian office handles it (New Delhi, Mumbai, Kolkata or Bengaluru).", "note": "You must apply in the jurisdiction where you live.", "book_url": "https://visa.vfsglobal.com/one-pager/italy/india/new-delhi/english/", "source_url": "https://ambnewdelhi.esteri.it/Ambasciata_NewDelhi/it/informazioni_e_servizi/visti/", "verified": "2026-12-11"}
+  },
+  "ES": {
+   "GB": {"provider": "BLS", "cities": "London, Manchester or Edinburgh, depending on where you live", "note": "Spain's official partner in the UK is BLS International. An appointment is required.", "book_url": "https://uk.blsspainvisa.com/", "source_url": "https://exteriores.gob.es/Consulados/londres/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx", "verified": "2026-12-11"},
+   "IN": {"provider": "BLS", "cities": "BLS Spain visa centres in India (e.g. New Delhi, Mumbai, Bengaluru, Chennai). Your state decides Delhi or Mumbai jurisdiction.", "note": "BLS International is the outsourced partner of the Embassy of Spain and the Consulate in Mumbai.", "book_url": "https://india.blsspainvisa.com/", "source_url": "https://india.blsspainvisa.com/faq.php", "verified": "2026-12-11"}
+  },
+  "NL": {
+   "GB": {"provider": "VFS", "cities": "Birmingham, Edinburgh, London or Manchester (UK residents only)", "note": "Book the appointment yourself. Don't pay an intermediary.", "source_url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-united-kingdom", "verified": "2026-12-11"},
+   "IN": {"provider": "VFS", "cities": "Ahmedabad, Bengaluru, Chandigarh, Chennai, Kochi, Hyderabad, Jalandhar, Kolkata, Lucknow, Mumbai, Pune or New Delhi", "note": "Book the appointment yourself. Don't pay an intermediary.", "source_url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-india", "verified": "2026-12-11"}
+  },
+  "CH": {
+   "GB": {"provider": "VFS", "cities": "VFS Global Switzerland centres in the UK", "note": "Switzerland moved from TLScontact to VFS Global on 1 July 2025. Old TLS links are out of date.", "source_url": "https://www.eda.admin.ch/countries/united-kingdom/en/home/visa/entry-ch/up-90-days/where-to-apply-schengen.html", "verified": "2026-12-11"},
+   "IN": {"provider": "VFS", "cities": "Any VFS Global Switzerland centre in India", "note": "All applications from India are decided by the Embassy of Switzerland in New Delhi.", "source_url": "https://www.eda.admin.ch/countries/india/en/home/visa/entry-ch.html", "verified": "2026-12-11"}
+  },
+  "GB": {
+   "IN": {"provider": "VFS", "cities": "UK visa application centres across India, run by VFS Global for UK Visas and Immigration", "note": "Apply and pay on GOV.UK first. You then book the VFS appointment for fingerprints and photo from there.", "source_url": "https://www.gov.uk/government/news/new-and-improved-uk-visa-application-centre-opens-in-connaught-place-delhi", "book_url": "https://www.gov.uk/find-a-visa-application-centre", "verified": "2026-12-11"},
+   "*": {"provider": null, "cities": "A UK visa application centre in the country where you apply", "note": "GOV.UK sends you to the right centre after you apply online. Use its official finder.", "book_url": "https://www.gov.uk/find-a-visa-application-centre", "source_url": "https://www.gov.uk/find-a-visa-application-centre", "verified": "2026-12-11"}
+  },
+  "CA": {
+   "*": {"provider": "VFS", "cities": "A Canada Visa Application Centre (you can use one outside your country of residence)", "note": "You apply online with IRCC first, then book a biometrics appointment. Biometrics last 10 years.", "book_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/find-visa-application-centre.html", "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/find-visa-application-centre.html", "verified": "2026-12-11"}
+  },
+  "AU": {
+   "IN": {"provider": "VFS", "cities": "Australian Biometrics Collection Centres across India, run by VFS Global", "note": "Apply online first. Go to a centre only if Home Affairs sends you a letter asking for biometrics. Some people can use the Australian Immi App instead.", "source_url": "https://india.embassy.gov.au/ndli/vm_biometrics.html", "verified": "2026-12-11"}
+  },
+  "TR": {
+   "IN": {"provider": "VFS", "cities": "VFS Global Türkiye centres in India", "note": "Since 12 January 2026 all Turkish sticker visa applications in India go through VFS Global. Check first whether you qualify for the e-Visa instead.", "source_url": "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/416130", "verified": "2026-12-11"}
+  }
+ }
+}

@@ -753,7 +753,7 @@ const CONFIG = {
             ${n && n.link && !isEasy(st) ? `<p class="small"><a href="${esc(n.link[1])}" target="_blank" rel="noopener">${esc(n.link[0])}</a></p>` : ""}
             ${!ev.correction && !ev.top ? `<p class="muted small">Based on general data. Confirm on the official immigration website of ${esc(name(host))}.</p>` : ""}</div>
           ${isEasy(st) && fs.length ? `<div class="near"><strong>No visa, but before travelling:</strong> ${fs.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>`).join(", ")}</div>` : ""}
-          <div class="card apply-card">${EC.renderApply(host, st, null, [])}</div>
+          <div class="card apply-card">${EC.renderApply(host, st, null, [], guest)}</div>
           <div class="card"><h4 class="sub">What you (the host) should give them</h4><ul class="checklist">${hostDocs.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
             <p class="muted small">If your visitor lives in a different country from their passport, they usually apply where they live.</p></div>
           <div class="card"><h4 class="sub">Formal invitation letter</h4>

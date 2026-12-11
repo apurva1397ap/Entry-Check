@@ -2,7 +2,7 @@
 import json, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 html = (R / "index.html").read_text()
-data = {("agent" if k == "agent_log" else k): json.loads((R / "data" / f"{k}.json").read_text()) for k in ("base", "rules", "forms", "apply", "travel", "changes", "reports", "agent_log")}
+data = {("agent" if k == "agent_log" else k): json.loads((R / "data" / f"{k}.json").read_text()) for k in ("base", "rules", "forms", "apply", "travel", "changes", "reports", "agent_log", "vac")}
 css = (R / "assets/style.css").read_text(); js = (R / "assets/app.js").read_text()
 i18n = (R / "assets/i18n.js").read_text(); tools = (R / "assets/tools.js").read_text(); motion = (R / "assets/motion.js").read_text()
 import base64

@@ -224,7 +224,7 @@ def fix_links(log, fails):
                 and not BAD_TARGET.search(fp.path + "?" + fp.query)):
             moved[url] = final
     if moved:
-        for f in ("apply.json", "forms.json", "rules.json", "travel.json"):
+        for f in ("apply.json", "forms.json", "rules.json", "travel.json", "vac.json"):
             p = DATA / f
             if not p.exists(): continue
             t = p.read_text(); t2 = t
