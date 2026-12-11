@@ -1,296 +1,621 @@
 {
-  "_help": "Hand-checked rules that the free global dataset does not know about. Each rule says: if your passport is X and you hold document Y, you get a better way in to country Z. 'passports': list of ISO-2 codes, or \"ANY\" (applies to any passport that does not already get in visa-free). 'accept': any one of these documents qualifies. kinds: visa = visitor/tourist visa; residence = temporary residence permit (work, study, spouse, BRP/eVisa); pr = permanent residence (ILR, Green Card, PR card). Groups: SCHENGEN, EU, GCC. When you approve a change from the watcher, edit the rule and update 'verified'.",
-  "groups": {
-    "SCHENGEN": ["AT","BE","BG","CH","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],
-    "EU": ["AT","BE","BG","CY","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IE","IT","LT","LU","LV","MT","NL","PL","PT","RO","SE","SI","SK"],
-    "GCC": ["AE","SA","QA","KW","BH","OM"]
-  },
-  "rules": [
-    {
-      "id": "ae-in-voa",
-      "days": 14,
-      "destination": "AE",
-      "passports": ["IN"],
-      "result": "VOA",
-      "stay": "14 days (can be extended once for 14 more)",
-      "accept": [
-        {"issuers": ["US"], "kinds": ["visa", "pr"]},
-        {"issuers": ["EU"], "kinds": ["residence", "pr"]},
-        {"issuers": ["SG", "JP", "KR", "AU", "NZ", "CA"], "kinds": ["visa", "residence", "pr"]}
-      ],
-      "min_validity_months": 6,
-      "conditions": [
-        "Passport valid for at least 6 months",
-        "Your qualifying visa or residence document must be valid for at least 6 months from arrival",
-        "Dubai may ask you to apply online for a pre-approved visa on arrival before you fly"
-      ],
-      "status": "active",
-      "source_name": "GDRFA Dubai (official)",
-      "source_url": "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "ae-in-uk-residence",
-      "days": 14,
-      "destination": "AE",
-      "passports": ["IN"],
-      "result": "VOA",
-      "stay": "14 days (can be extended once for 14 more)",
-      "accept": [
-        {"issuers": ["GB"], "kinds": ["residence", "pr"]}
-      ],
-      "min_validity_months": 6,
-      "conditions": [
-        "UK residence must be valid for more than 6 months, and you must carry proof of it",
-        "Passport valid for at least 6 months"
-      ],
-      "status": "change_announced",
-      "status_note": "In mid-2026 the UAE announced that a UK residence permit on its own will stop qualifying. No start date had been announced as of December 2026. Check with your airline and the official page before you fly.",
-      "source_name": "UAE Embassy London (official)",
-      "source_url": "https://www.mofa.gov.ae/en/Missions/London/Services/Visa-Information",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "mx-any-visa-or-pr",
-      "days": 180,
-      "destination": "MX",
-      "passports": "ANY",
-      "result": "VF",
-      "stay": "Up to 180 days (tourism, business or transit)",
-      "accept": [
-        {"issuers": ["US", "CA", "JP", "GB", "SCHENGEN"], "kinds": ["visa"], "needs_multi": true, "needs_used": true},
-        {"issuers": ["US", "CA", "JP", "GB", "SCHENGEN", "CO", "PE", "CL"], "kinds": ["pr"]}
-      ],
-      "conditions": [
-        "The visa or residence document must stay valid for your whole stay in Mexico",
-        "Temporary residence cards (work/study/spouse) do NOT count, only permanent residence",
-        "Carry the original passport and the visa or residence card"
-      ],
-      "status": "active",
-      "source_name": "Embassy of Mexico in India (official)",
-      "source_url": "https://embamex.sre.gob.mx/india/en/consulares/traveling-to-mexico",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "ge-any-visa-or-residence",
-      "days": 90,
-      "destination": "GE",
-      "passports": "ANY",
-      "result": "VF",
-      "stay": "90 days in any 180-day period",
-      "accept": [
-        {"issuers": ["US", "GB", "EU", "SCHENGEN", "AU", "GCC"], "kinds": ["visa", "residence", "pr"]}
-      ],
-      "conditions": [
-        "The visa or residence permit must be valid on the day you enter Georgia",
-        "Some other countries' visas also count; see the official list",
-        "Stricter rules apply to some nationalities using a Gulf (GCC) visa or permit: it must be multiple-entry with at least 1 year left"
-      ],
-      "status": "active",
-      "source_name": "Government of Georgia, official list of recognised visas and permits",
-      "source_url": "https://matsne.gov.ge/en/document/view/2867377",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "ph-in-ajacssuk",
-      "days": 30,
-      "destination": "PH",
-      "passports": ["IN"],
-      "result": "VF",
-      "stay": "30 days (tourism, cannot be extended)",
-      "accept": [
-        {"issuers": ["US", "JP", "AU", "CA", "SCHENGEN", "SG", "GB"], "kinds": ["visa", "residence", "pr"]}
-      ],
-      "conditions": [
-        "Passport valid for at least 6 months beyond your stay",
-        "Return or onward ticket and hotel booking",
-        "Tourism only. Without one of these documents, Indian passport holders get 14 days visa-free"
-      ],
-      "status": "active",
-      "source_name": "Philippines Department of Foreign Affairs (official)",
-      "source_url": "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "tr-in-evisa",
-      "days": 30,
-      "destination": "TR",
-      "passports": ["IN"],
-      "result": "EV",
-      "stay": "30 days, single entry",
-      "accept": [
-        {"issuers": ["SCHENGEN", "US", "GB", "IE"], "kinds": ["visa", "residence", "pr"]}
-      ],
-      "conditions": [
-        "The supporting visa or permit must be valid on your entry date",
-        "e-visas from other countries are not accepted as the supporting document",
-        "Apply only on the official Türkiye e-visa site"
-      ],
-      "status": "active",
-      "apply_url": "https://www.evisa.gov.tr",
-      "source_name": "Embassy of Türkiye in New Delhi (official)",
-      "source_url": "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "al-any-visa-or-residence",
-      "days": 90,
-      "destination": "AL",
-      "passports": "ANY",
-      "result": "VF",
-      "stay": "90 days",
-      "accept": [
-        {"issuers": ["SCHENGEN", "US", "GB"], "kinds": ["visa"], "needs_multi": true, "needs_used": true},
-        {"issuers": ["SCHENGEN", "US", "GB"], "kinds": ["residence", "pr"]},
-        {"issuers": ["AE"], "kinds": ["pr"], "min_validity_months": 12, "note": "10-year UAE residence (Golden Visa) with at least 1 year left"}
-      ],
-      "conditions": [
-        "A visa must be multiple-entry and already used at least once",
-        "The visa or permit must be valid when you enter"
-      ],
-      "status": "active",
-      "source_name": "Albania Ministry for Europe and Foreign Affairs (official)",
-      "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "rs-any-visa-or-residence",
-      "days": 90,
-      "destination": "RS",
-      "passports": "ANY",
-      "result": "VF",
-      "stay": "90 days in any 180-day period (within your visa's validity)",
-      "accept": [
-        {"issuers": ["SCHENGEN", "EU", "GB", "US"], "kinds": ["visa", "residence", "pr"]}
-      ],
-      "conditions": [
-        "Your visa or residence permit must stay valid for the whole visit",
-        "Not valid for work"
-      ],
-      "status": "active",
-      "source_name": "Serbia Ministry of Foreign Affairs (official)",
-      "source_url": "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-requirements",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "tw-tac",
-      "days": 14,
-      "destination": "TW",
-      "passports": ["IN", "ID", "VN", "KH", "LA", "MM"],
-      "result": "ETA",
-      "result_label": "Free online Travel Authorization Certificate (TAC)",
-      "stay": "14 days",
-      "accept": [
-        {"issuers": ["AU", "CA", "JP", "KR", "NZ", "EU", "SCHENGEN", "GB", "US"], "kinds": ["visa", "residence", "pr"]}
-      ],
-      "conditions": [
-        "Work permits do not count",
-        "A visa or residence card that expired less than 10 years ago may also count",
-        "Free of charge; apply only on the official site"
-      ],
-      "status": "active",
-      "apply_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/",
-      "source_name": "Taipei Economic and Cultural Center in India (official)",
-      "source_url": "https://www.roc-taiwan.org/in_en/post/2100.html",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "sa-any-visa-or-pr",
-      "destination": "SA",
-      "passports": "ANY",
-      "result": "EV",
-      "result_label": "Instant tourist eVisa or visa on arrival",
-      "stay": "Tourist visit (eVisa can be multi-entry)",
-      "accept": [
-        {"issuers": ["US", "GB", "SCHENGEN"], "kinds": ["visa"], "needs_used": true},
-        {"issuers": ["US", "GB", "EU"], "kinds": ["pr"]}
-      ],
-      "conditions": [
-        "A tourist or business visa must have been used at least once to enter the country that issued it",
-        "Permanent residents of the US, UK or an EU country also qualify"
-      ],
-      "status": "active",
-      "apply_url": "https://visa.visitsaudi.com",
-      "source_name": "Saudi Ministry of Tourism announcement (via Saudi Gazette)",
-      "source_url": "https://saudigazette.com.sa/article/633307/SAUDI-ARABIA/Saudi-Arabia-announces-streamlined-entry-for-UK-US-and-Schengen-tourism-visa-holders",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "eg-in-voa",
-      "days": 30,
-      "destination": "EG",
-      "passports": ["IN"],
-      "result": "VOA",
-      "stay": "30 days",
-      "accept": [
-        {"issuers": ["US", "SCHENGEN", "GB", "GCC"], "kinds": ["visa", "residence", "pr"], "needs_used": true}
-      ],
-      "conditions": [
-        "You must already have travelled on that visa at least once",
-        "Visa-on-arrival fee is usually paid in US dollars cash"
-      ],
-      "status": "active",
-      "source_name": "Ministry of External Affairs, India (official)",
-      "source_url": "https://www.mea.gov.in/vffin.htm",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "bh-in-voa",
-      "destination": "BH",
-      "passports": ["IN"],
-      "result": "VOA",
-      "stay": "2 weeks single entry, or 3 months multiple entry",
-      "accept": [
-        {"issuers": ["AE", "GB", "US", "SA", "SCHENGEN"], "kinds": ["visa"]},
-        {"issuers": ["US"], "kinds": ["pr"]}
-      ],
-      "conditions": [
-        "Saudi Hajj and Umrah visas do not count"
-      ],
-      "status": "active",
-      "source_name": "Ministry of External Affairs, India (official)",
-      "source_url": "https://fsi.mea.gov.in/VFFIN.htm",
-      "verified": "2026-12-10"
-    },
-    {
-      "id": "am-in-voa",
-      "destination": "AM",
-      "passports": ["IN"],
-      "result": "VOA",
-      "stay": "Visa issued at the border",
-      "accept": [
-        {"issuers": ["EU", "SCHENGEN", "US", "AU", "NZ", "KR", "GB", "CA", "RU", "JP"], "kinds": ["visa", "residence", "pr"]}
-      ],
-      "conditions": [
-        "Travel medical insurance is mandatory"
-      ],
-      "status": "active",
-      "source_name": "Ministry of External Affairs, India (official)",
-      "source_url": "https://fsi.mea.gov.in/VFFIN.htm",
-      "verified": "2026-12-10"
-    }
+ "_help": "Hand-checked rules that the free global dataset does not know about. Each rule says: if your passport is X and you hold document Y, you get a better way in to country Z. 'passports': list of ISO-2 codes, or \"ANY\" (applies to any passport that does not already get in visa-free). 'accept': any one of these documents qualifies. kinds: visa = visitor/tourist visa; residence = temporary residence permit (work, study, spouse, BRP/eVisa); pr = permanent residence (ILR, Green Card, PR card). Groups: SCHENGEN, EU, GCC. When you approve a change from the watcher, edit the rule and update 'verified'.",
+ "groups": {
+  "SCHENGEN": [
+   "AT",
+   "BE",
+   "BG",
+   "CH",
+   "CZ",
+   "DE",
+   "DK",
+   "EE",
+   "ES",
+   "FI",
+   "FR",
+   "GR",
+   "HR",
+   "HU",
+   "IS",
+   "IT",
+   "LI",
+   "LT",
+   "LU",
+   "LV",
+   "MT",
+   "NL",
+   "NO",
+   "PL",
+   "PT",
+   "RO",
+   "SE",
+   "SI",
+   "SK"
   ],
-  "base_corrections": [
+  "EU": [
+   "AT",
+   "BE",
+   "BG",
+   "CY",
+   "CZ",
+   "DE",
+   "DK",
+   "EE",
+   "ES",
+   "FI",
+   "FR",
+   "GR",
+   "HR",
+   "HU",
+   "IE",
+   "IT",
+   "LT",
+   "LU",
+   "LV",
+   "MT",
+   "NL",
+   "PL",
+   "PT",
+   "RO",
+   "SE",
+   "SI",
+   "SK"
+  ],
+  "GCC": [
+   "AE",
+   "SA",
+   "QA",
+   "KW",
+   "BH",
+   "OM"
+  ]
+ },
+ "rules": [
+  {
+   "id": "ae-in-voa",
+   "days": 14,
+   "destination": "AE",
+   "passports": [
+    "IN"
+   ],
+   "result": "VOA",
+   "stay": "14 days (can be extended once for 14 more)",
+   "accept": [
     {
-      "id": "th-30-days",
-      "destination": "TH",
-      "passports": "ANY",
-      "when_days": 60,
-      "set": 30,
-      "note": "Thailand cut visa-free stays from 60 to 30 days from 15 Sep 2026, and shortened the list of eligible nationalities. Check the official Thai embassy page for your passport.",
-      "source_name": "TTG Asia (report on Thailand's Royal Gazette announcements)",
-      "source_url": "https://www.ttgasia.com/2026/09/08/thailand-cuts-visa-free-stay-to-30-days-for-60-countries/",
-      "verified": "2026-12-10"
+     "issuers": [
+      "US"
+     ],
+     "kinds": [
+      "visa",
+      "pr"
+     ]
     },
     {
-      "id": "my-in-30-days",
-      "destination": "MY",
-      "passports": ["IN"],
-      "set": 30,
-      "note": "Visa-free for Indian passport holders for 30 days, currently until 31 Dec 2026.",
-      "source_name": "Ministry of External Affairs, India (official)",
-      "source_url": "https://www.mea.gov.in/vffin.htm",
-      "verified": "2026-12-10"
+     "issuers": [
+      "EU"
+     ],
+     "kinds": [
+      "residence",
+      "pr"
+     ]
+    },
+    {
+     "issuers": [
+      "SG",
+      "JP",
+      "KR",
+      "AU",
+      "NZ",
+      "CA"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ]
     }
-  ]
+   ],
+   "min_validity_months": 6,
+   "conditions": [
+    "Passport valid for at least 6 months",
+    "Your qualifying visa or residence document must be valid for at least 6 months from arrival",
+    "Dubai may ask you to apply online for a pre-approved visa on arrival before you fly"
+   ],
+   "status": "active",
+   "source_name": "GDRFA Dubai (official)",
+   "source_url": "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ae-in-uk-residence",
+   "days": 14,
+   "destination": "AE",
+   "passports": [
+    "IN"
+   ],
+   "result": "VOA",
+   "stay": "14 days (can be extended once for 14 more)",
+   "accept": [
+    {
+     "issuers": [
+      "GB"
+     ],
+     "kinds": [
+      "residence",
+      "pr"
+     ]
+    }
+   ],
+   "min_validity_months": 6,
+   "conditions": [
+    "UK residence must be valid for more than 6 months, and you must carry proof of it",
+    "Passport valid for at least 6 months"
+   ],
+   "status": "change_announced",
+   "status_note": "In mid-2026 the UAE announced that a UK residence permit on its own will stop qualifying. No start date had been announced as of December 2026. Check with your airline and the official page before you fly.",
+   "source_name": "UAE Embassy London (official)",
+   "source_url": "https://www.mofa.gov.ae/en/Missions/London/Services/Visa-Information",
+   "verified": "2026-12-10",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "mx-any-visa-or-pr",
+   "days": 180,
+   "destination": "MX",
+   "passports": "ANY",
+   "result": "VF",
+   "stay": "Up to 180 days (tourism, business or transit)",
+   "accept": [
+    {
+     "issuers": [
+      "US",
+      "CA",
+      "JP",
+      "GB",
+      "SCHENGEN"
+     ],
+     "kinds": [
+      "visa"
+     ],
+     "needs_multi": true,
+     "needs_used": true
+    },
+    {
+     "issuers": [
+      "US",
+      "CA",
+      "JP",
+      "GB",
+      "SCHENGEN",
+      "CO",
+      "PE",
+      "CL"
+     ],
+     "kinds": [
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "The visa or residence document must stay valid for your whole stay in Mexico",
+    "Temporary residence cards (work/study/spouse) do NOT count, only permanent residence",
+    "Carry the original passport and the visa or residence card"
+   ],
+   "status": "active",
+   "source_name": "Embassy of Mexico in India (official)",
+   "source_url": "https://embamex.sre.gob.mx/india/en/consulares/traveling-to-mexico",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ge-any-visa-or-residence",
+   "days": 90,
+   "destination": "GE",
+   "passports": "ANY",
+   "result": "VF",
+   "stay": "90 days in any 180-day period",
+   "accept": [
+    {
+     "issuers": [
+      "US",
+      "GB",
+      "EU",
+      "SCHENGEN",
+      "AU",
+      "GCC"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "The visa or residence permit must be valid on the day you enter Georgia",
+    "Some other countries' visas also count; see the official list",
+    "Stricter rules apply to some nationalities using a Gulf (GCC) visa or permit: it must be multiple-entry with at least 1 year left"
+   ],
+   "status": "active",
+   "source_name": "Government of Georgia, official list of recognised visas and permits",
+   "source_url": "https://matsne.gov.ge/en/document/view/2867377",
+   "verified": "2026-12-10",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "ph-in-ajacssuk",
+   "days": 30,
+   "destination": "PH",
+   "passports": [
+    "IN"
+   ],
+   "result": "VF",
+   "stay": "30 days (tourism, cannot be extended)",
+   "accept": [
+    {
+     "issuers": [
+      "US",
+      "JP",
+      "AU",
+      "CA",
+      "SCHENGEN",
+      "SG",
+      "GB"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "Passport valid for at least 6 months beyond your stay",
+    "Return or onward ticket and hotel booking",
+    "Tourism only. Without one of these documents, Indian passport holders get 14 days visa-free"
+   ],
+   "status": "active",
+   "source_name": "Philippines Department of Foreign Affairs (official)",
+   "source_url": "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "tr-in-evisa",
+   "days": 30,
+   "destination": "TR",
+   "passports": [
+    "IN"
+   ],
+   "result": "EV",
+   "stay": "30 days, single entry",
+   "accept": [
+    {
+     "issuers": [
+      "SCHENGEN",
+      "US",
+      "GB",
+      "IE"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "The supporting visa or permit must be valid on your entry date",
+    "e-visas from other countries are not accepted as the supporting document",
+    "Apply only on the official Türkiye e-visa site"
+   ],
+   "status": "active",
+   "apply_url": "https://www.evisa.gov.tr",
+   "source_name": "Embassy of Türkiye in New Delhi (official)",
+   "source_url": "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "al-any-visa-or-residence",
+   "days": 90,
+   "destination": "AL",
+   "passports": "ANY",
+   "result": "VF",
+   "stay": "90 days",
+   "accept": [
+    {
+     "issuers": [
+      "SCHENGEN",
+      "US",
+      "GB"
+     ],
+     "kinds": [
+      "visa"
+     ],
+     "needs_multi": true,
+     "needs_used": true
+    },
+    {
+     "issuers": [
+      "SCHENGEN",
+      "US",
+      "GB"
+     ],
+     "kinds": [
+      "residence",
+      "pr"
+     ]
+    },
+    {
+     "issuers": [
+      "AE"
+     ],
+     "kinds": [
+      "pr"
+     ],
+     "min_validity_months": 12,
+     "note": "10-year UAE residence (Golden Visa) with at least 1 year left"
+    }
+   ],
+   "conditions": [
+    "A visa must be multiple-entry and already used at least once",
+    "The visa or permit must be valid when you enter"
+   ],
+   "status": "active",
+   "source_name": "Albania Ministry for Europe and Foreign Affairs (official)",
+   "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "rs-any-visa-or-residence",
+   "days": 90,
+   "destination": "RS",
+   "passports": "ANY",
+   "result": "VF",
+   "stay": "90 days in any 180-day period (within your visa's validity)",
+   "accept": [
+    {
+     "issuers": [
+      "SCHENGEN",
+      "EU",
+      "GB",
+      "US"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "Your visa or residence permit must stay valid for the whole visit",
+    "Not valid for work"
+   ],
+   "status": "active",
+   "source_name": "Serbia Ministry of Foreign Affairs (official)",
+   "source_url": "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-requirements",
+   "verified": "2026-12-10",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tw-tac",
+   "days": 14,
+   "destination": "TW",
+   "passports": [
+    "IN",
+    "ID",
+    "VN",
+    "KH",
+    "LA",
+    "MM"
+   ],
+   "result": "ETA",
+   "result_label": "Free online Travel Authorization Certificate (TAC)",
+   "stay": "14 days",
+   "accept": [
+    {
+     "issuers": [
+      "AU",
+      "CA",
+      "JP",
+      "KR",
+      "NZ",
+      "EU",
+      "SCHENGEN",
+      "GB",
+      "US"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "Work permits do not count",
+    "A visa or residence card that expired less than 10 years ago may also count",
+    "Free of charge; apply only on the official site"
+   ],
+   "status": "active",
+   "apply_url": "https://niaspeedy.immigration.gov.tw/nia_southeast/",
+   "source_name": "Taipei Economic and Cultural Center in India (official)",
+   "source_url": "https://www.roc-taiwan.org/in_en/post/2100.html",
+   "verified": "2026-12-10",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "sa-any-visa-or-pr",
+   "destination": "SA",
+   "passports": "ANY",
+   "result": "EV",
+   "result_label": "Instant tourist eVisa or visa on arrival",
+   "stay": "Tourist visit (eVisa can be multi-entry)",
+   "accept": [
+    {
+     "issuers": [
+      "US",
+      "GB",
+      "SCHENGEN"
+     ],
+     "kinds": [
+      "visa"
+     ],
+     "needs_used": true
+    },
+    {
+     "issuers": [
+      "US",
+      "GB",
+      "EU"
+     ],
+     "kinds": [
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "A tourist or business visa must have been used at least once to enter the country that issued it",
+    "Permanent residents of the US, UK or an EU country also qualify"
+   ],
+   "status": "active",
+   "apply_url": "https://visa.visitsaudi.com",
+   "source_name": "Saudi Ministry of Tourism announcement (via Saudi Gazette)",
+   "source_url": "https://saudigazette.com.sa/article/633307/SAUDI-ARABIA/Saudi-Arabia-announces-streamlined-entry-for-UK-US-and-Schengen-tourism-visa-holders",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "eg-in-voa",
+   "days": 30,
+   "destination": "EG",
+   "passports": [
+    "IN"
+   ],
+   "result": "VOA",
+   "stay": "30 days",
+   "accept": [
+    {
+     "issuers": [
+      "US",
+      "SCHENGEN",
+      "GB",
+      "GCC"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ],
+     "needs_used": true
+    }
+   ],
+   "conditions": [
+    "You must already have travelled on that visa at least once",
+    "Visa-on-arrival fee is usually paid in US dollars cash"
+   ],
+   "status": "active",
+   "source_name": "Ministry of External Affairs, India (official)",
+   "source_url": "https://www.mea.gov.in/vffin.htm",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "bh-in-voa",
+   "destination": "BH",
+   "passports": [
+    "IN"
+   ],
+   "result": "VOA",
+   "stay": "2 weeks single entry, or 3 months multiple entry",
+   "accept": [
+    {
+     "issuers": [
+      "AE",
+      "GB",
+      "US",
+      "SA",
+      "SCHENGEN"
+     ],
+     "kinds": [
+      "visa"
+     ]
+    },
+    {
+     "issuers": [
+      "US"
+     ],
+     "kinds": [
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "Saudi Hajj and Umrah visas do not count"
+   ],
+   "status": "active",
+   "source_name": "Ministry of External Affairs, India (official)",
+   "source_url": "https://fsi.mea.gov.in/VFFIN.htm",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "am-in-voa",
+   "destination": "AM",
+   "passports": [
+    "IN"
+   ],
+   "result": "VOA",
+   "stay": "Visa issued at the border",
+   "accept": [
+    {
+     "issuers": [
+      "EU",
+      "SCHENGEN",
+      "US",
+      "AU",
+      "NZ",
+      "KR",
+      "GB",
+      "CA",
+      "RU",
+      "JP"
+     ],
+     "kinds": [
+      "visa",
+      "residence",
+      "pr"
+     ]
+    }
+   ],
+   "conditions": [
+    "Travel medical insurance is mandatory"
+   ],
+   "status": "active",
+   "source_name": "Ministry of External Affairs, India (official)",
+   "source_url": "https://fsi.mea.gov.in/VFFIN.htm",
+   "verified": "2026-12-10"
+  }
+ ],
+ "base_corrections": [
+  {
+   "id": "th-30-days",
+   "destination": "TH",
+   "passports": "ANY",
+   "when_days": 60,
+   "set": 30,
+   "note": "Thailand cut visa-free stays from 60 to 30 days from 15 Sep 2026, and shortened the list of eligible nationalities. Check the official Thai embassy page for your passport.",
+   "source_name": "TTG Asia (report on Thailand's Royal Gazette announcements)",
+   "source_url": "https://www.ttgasia.com/2026/09/08/thailand-cuts-visa-free-stay-to-30-days-for-60-countries/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "my-in-30-days",
+   "destination": "MY",
+   "passports": [
+    "IN"
+   ],
+   "set": 30,
+   "note": "Visa-free for Indian passport holders for 30 days, currently until 31 Dec 2026.",
+   "source_name": "Ministry of External Affairs, India (official)",
+   "source_url": "https://www.mea.gov.in/vffin.htm",
+   "verified": "2026-12-10"
+  }
+ ]
 }

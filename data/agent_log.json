@@ -1,6 +1,56 @@
 {
- "last_run": "2026-12-10T15:13:44Z",
+ "last_run": "2026-12-11T07:59:19Z",
  "runs": [
+  {
+   "run": "2026-12-11T07:59:19Z",
+   "mode": "safe",
+   "pages": 13,
+   "unchanged": 4,
+   "updated": [],
+   "review": [
+    {
+     "url": "https://embamex.sre.gob.mx/india/en/consulares/traveling-to-mexico",
+     "why": "AI unavailable"
+    },
+    {
+     "url": "https://saudigazette.com.sa/article/633307/SAUDI-ARABIA/Saudi-Arabia-announces-streamlined-entry-for-UK-US-and-Schengen-tourism-visa-holders",
+     "why": "AI unavailable"
+    },
+    {
+     "url": "https://www.ttgasia.com/2026/09/08/thailand-cuts-visa-free-stay-to-30-days-for-60-countries/",
+     "why": "AI unavailable"
+    }
+   ],
+   "ignored": [],
+   "links_fixed": [
+    {
+     "from": "https://ambnewdelhi.esteri.it/Ambasciata_NewDelhi/it/informazioni_e_servizi/visti/",
+     "to": "https://ambnewdelhi.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/"
+    },
+    {
+     "from": "https://conslondra.esteri.it/en/?p=477",
+     "to": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/"
+    },
+    {
+     "from": "https://india.diplo.de/in-en/service/-/2564504",
+     "to": "https://india.diplo.de/in-en/service/2564504-2564504?isLocal=false&isPreview=false"
+    },
+    {
+     "from": "https://www.eda.admin.ch/countries/india/en/home/visa/entry-ch.html",
+     "to": "https://www.schweiz-indien.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland"
+    },
+    {
+     "from": "https://www.eda.admin.ch/countries/united-kingdom/en/home/visa/entry-ch/up-90-days/where-to-apply-schengen.html",
+     "to": "https://www.schweiz-vereinigteskoenigreich.eda.admin.ch/en/where-to-apply-for-a-schengen-visa"
+    }
+   ],
+   "unreadable": [
+    "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines",
+    "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514",
+    "https://www.mea.gov.in/vffin.htm",
+    "https://fsi.mea.gov.in/VFFIN.htm"
+   ]
+  },
   {
    "run": "2026-12-10T15:13:44Z",
    "mode": "safe",
