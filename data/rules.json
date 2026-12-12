@@ -124,7 +124,8 @@
    "status": "active",
    "source_name": "GDRFA Dubai (official)",
    "source_url": "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8",
-   "verified": "2026-12-10"
+   "verified": "2026-12-10",
+   "checked": "2026-12-12"
   },
   {
    "id": "ae-in-uk-residence",
@@ -156,7 +157,7 @@
    "source_name": "UAE Embassy London (official)",
    "source_url": "https://www.mofa.gov.ae/en/Missions/London/Services/Visa-Information",
    "verified": "2026-12-10",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12"
   },
   {
    "id": "mx-any-visa-or-pr",
@@ -239,7 +240,7 @@
    "source_name": "Government of Georgia, official list of recognised visas and permits",
    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
    "verified": "2026-12-10",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12"
   },
   {
    "id": "ph-in-ajacssuk",
@@ -362,7 +363,8 @@
    "status": "active",
    "source_name": "Albania Ministry for Europe and Foreign Affairs (official)",
    "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
-   "verified": "2026-12-10"
+   "verified": "2026-12-10",
+   "checked": "2026-12-12"
   },
   {
    "id": "rs-any-visa-or-residence",
@@ -394,7 +396,7 @@
    "source_name": "Serbia Ministry of Foreign Affairs (official)",
    "source_url": "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-requirements",
    "verified": "2026-12-10",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12"
   },
   {
    "id": "tw-tac",
@@ -441,7 +443,7 @@
    "source_name": "Taipei Economic and Cultural Center in India (official)",
    "source_url": "https://www.roc-taiwan.org/in_en/post/2100.html",
    "verified": "2026-12-10",
-   "checked": "2026-12-11"
+   "checked": "2026-12-12"
   },
   {
    "id": "sa-any-visa-or-pr",

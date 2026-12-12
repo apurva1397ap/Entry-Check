@@ -1,6 +1,35 @@
 {
- "last_run": "2026-12-11T07:59:19Z",
+ "last_run": "2026-12-12T07:46:03Z",
  "runs": [
+  {
+   "run": "2026-12-12T07:46:03Z",
+   "mode": "safe",
+   "pages": 13,
+   "unchanged": 6,
+   "updated": [],
+   "review": [
+    {
+     "url": "https://embamex.sre.gob.mx/india/en/consulares/traveling-to-mexico",
+     "why": "AI unavailable"
+    },
+    {
+     "url": "https://saudigazette.com.sa/article/633307/SAUDI-ARABIA/Saudi-Arabia-announces-streamlined-entry-for-UK-US-and-Schengen-tourism-visa-holders",
+     "why": "AI unavailable"
+    },
+    {
+     "url": "https://www.ttgasia.com/2026/09/08/thailand-cuts-visa-free-stay-to-30-days-for-60-countries/",
+     "why": "AI unavailable"
+    }
+   ],
+   "ignored": [],
+   "links_fixed": [],
+   "unreadable": [
+    "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines",
+    "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514",
+    "https://www.mea.gov.in/vffin.htm",
+    "https://fsi.mea.gov.in/VFFIN.htm"
+   ]
+  },
   {
    "run": "2026-12-11T07:59:19Z",
    "mode": "safe",

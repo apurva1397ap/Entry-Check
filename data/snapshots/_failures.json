@@ -1,57 +1,57 @@
 {
  "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines": {
-  "count": 2,
+  "count": 3,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 2,
+  "count": 3,
   "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Temporarily",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "https://www.mea.gov.in/vffin.htm": {
-  "count": 2,
+  "count": 3,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "https://fsi.mea.gov.in/VFFIN.htm": {
-  "count": 2,
+  "count": 3,
   "error": "<urlopen error [Errno -2] Name or service not known>",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "link:https://e-visa.gov.uz": {
-  "count": 2,
+  "count": 3,
   "error": "link not reachable",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "link:https://fsi.mea.gov.in/VFFIN.htm": {
-  "count": 2,
+  "count": 3,
   "error": "link not reachable",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 2,
+  "count": 3,
   "error": "link not reachable",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "link:https://visa.immigration.go.tz": {
-  "count": 2,
+  "count": 3,
   "error": "link not reachable",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "link:https://visas.immigration.go.ug": {
-  "count": 2,
+  "count": 3,
   "error": "link not reachable",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "link:https://www.evisa.gov.kh": {
-  "count": 2,
+  "count": 3,
   "error": "link not reachable",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/416130": {
-  "count": 1,
+  "count": 2,
   "error": "link not reachable",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  }
 }
