@@ -1,72 +1,57 @@
 {
  "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines": {
-  "count": 5,
+  "count": 6,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 5,
-  "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Temporarily",
-  "last": "2026-12-14"
+  "count": 6,
+  "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+  "last": "2026-12-15"
  },
  "https://www.mea.gov.in/vffin.htm": {
-  "count": 5,
+  "count": 6,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "https://fsi.mea.gov.in/VFFIN.htm": {
-  "count": 5,
+  "count": 6,
   "error": "<urlopen error [Errno -2] Name or service not known>",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "link:https://e-visa.gov.uz": {
-  "count": 5,
+  "count": 6,
   "error": "link not reachable",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "link:https://fsi.mea.gov.in/VFFIN.htm": {
-  "count": 5,
+  "count": 6,
   "error": "link not reachable",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 5,
+  "count": 6,
   "error": "link not reachable",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "link:https://visa.immigration.go.tz": {
-  "count": 5,
+  "count": 6,
   "error": "link not reachable",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "link:https://visas.immigration.go.ug": {
-  "count": 5,
+  "count": 6,
   "error": "link not reachable",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "link:https://www.evisa.gov.kh": {
-  "count": 5,
+  "count": 6,
   "error": "link not reachable",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/416130": {
-  "count": 4,
+  "count": 5,
   "error": "link not reachable",
-  "last": "2026-12-14"
- },
- "link:https://india.diplo.de/in-en/service/2564504-2564504?isLocal=false&isPreview=false": {
-  "count": 2,
-  "error": "link not reachable",
-  "last": "2026-12-14"
- },
- "link:https://uk.diplo.de/uk-en/02/a-transit-requirement-lifted-for-indian-nationals-2774162": {
-  "count": 2,
-  "error": "link not reachable",
-  "last": "2026-12-14"
- },
- "link:https://uk.diplo.de/uk-en/02/visa": {
-  "count": 2,
-  "error": "link not reachable",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  }
 }
