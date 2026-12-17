@@ -171,9 +171,80 @@
     }, { passive: true });
   }
 
+  // ---------- Hero departure board (split-flap) ----------
+  function initBoard() {
+    const rowsEl = $("#board-rows");
+    if (!rowsEl) return;
+    const shortEntry = (s) => { s = s.trim().toUpperCase();
+      if (/ARRIVAL/.test(s)) return ["ON ARRIVAL", "mid"]; if (/TAC|ONLINE/.test(s)) return ["FREE ONLINE", "ok"];
+      if (/EVISA|E-VISA/.test(s)) return ["EVISA", "ok"]; if (/FREE/.test(s)) return ["VISA-FREE", "good"]; return [s.slice(0, 10), "ok"]; };
+    const data = $$(".pass[data-demo]").map((p) => {
+      const n = (p.querySelector(".pass-name").textContent || "").toUpperCase().replace("TÜRKIYE", "TURKIYE");
+      const d = ((p.querySelector(".pass-stay").textContent || "").match(/\d+/) || [""])[0];
+      const [e, tone] = shortEntry(p.querySelector(".pass-status").textContent || "");
+      return { dest: n, stay: d ? d + " DAYS" : "", entry: e, tone };
+    });
+    if (!data.length) return;
+    const W = [11, 8, 11];
+    const ROWS = Math.min(5, data.length);
+    const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-";
+    const mkCell = (w, cls) => { const c = document.createElement("span"); c.className = "cell " + cls; for (let i = 0; i < w; i++) { const f = document.createElement("span"); f.className = "fl"; f.textContent = " "; c.appendChild(f); } return c; };
+    const rows = [];
+    for (let r = 0; r < ROWS; r++) {
+      const row = document.createElement("div"); row.className = "brow";
+      const cells = [mkCell(W[0], "c-dest"), mkCell(W[1], "c-stay"), mkCell(W[2], "c-entry")];
+      cells.forEach((c) => row.appendChild(c)); rowsEl.appendChild(row); rows.push(cells);
+    }
+    const setCell = (cell, text, instant) => {
+      const flaps = cell.children, txt = text.padEnd(flaps.length).slice(0, flaps.length);
+      [...flaps].forEach((f, i) => {
+        const target = txt[i];
+        if (instant || REDUCED) { f.textContent = target; return; }
+        if (f.textContent === target) return;
+        let n = 3 + Math.floor(Math.random() * 5);
+        setTimeout(function spin() {
+          f.classList.remove("tick"); void f.offsetWidth; f.classList.add("tick");
+          if (n-- > 0) { f.textContent = CH[Math.floor(Math.random() * CH.length)]; setTimeout(spin, 70); }
+          else f.textContent = target;
+        }, i * 28);
+      });
+    };
+    const show = (r, item, instant) => {
+      const [d, s, e] = rows[r];
+      setCell(d, item.dest, instant); setCell(s, item.stay, instant); setCell(e, item.entry, instant);
+      e.className = "cell c-entry st-" + item.tone;
+    };
+    // Size the tiles so every row fits the board exactly, on any screen.
+    const board = $("#board");
+    const fit = () => {
+      const narrow = window.innerWidth <= 520;
+      const cols = narrow ? [W[0], W[2]] : W;
+      const cs = getComputedStyle(board);
+      const inner = board.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const cg = narrow ? 10 : 14, gap = 2;
+      const chars = cols.reduce((a, b) => a + b, 0);
+      const slot = Math.max(8, Math.floor((inner - cg * (cols.length - 1) - gap * (chars - cols.length)) / chars));
+      board.style.setProperty("--slot", slot + "px");
+      board.style.setProperty("--cg", cg + "px");
+      const px = (w) => w * slot + (w - 1) * gap + "px";
+      board.style.setProperty("--c1", px(W[0])); board.style.setProperty("--c2", px(W[1])); board.style.setProperty("--c3", px(W[2]));
+    };
+    fit(); window.addEventListener("resize", fit);
+    let next = 0;
+    for (let r = 0; r < ROWS; r++) show(r, data[next++ % data.length], REDUCED);
+    if (REDUCED) return;
+    const gate = $("#board-gate"); let row = 0;
+    setInterval(() => {
+      if (document.hidden || !document.body.classList.contains("tab-check") || window.scrollY > window.innerHeight) return;
+      show(row, data[next++ % data.length]);
+      if (gate) gate.textContent = "ABCDE"[Math.floor(Math.random() * 5)] + (1 + Math.floor(Math.random() * 24));
+      row = (row + 1) % ROWS;
+    }, 2400);
+  }
+
   // ---------- Boot ----------
   function boot() {
-    splitHero(); splitStory(); watchReveals();
+    splitHero(); splitStory(); watchReveals(); initBoard();
     moveIndicator(); frame();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
   }

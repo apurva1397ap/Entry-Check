@@ -74,7 +74,7 @@ const SITE_NAME = "Entry Check";
       el.textContent = m[1] + "0"; requestAnimationFrame(step);
     });
   }
-  if (REDUCED) { const hs = document.getElementById("hero-svg"); if (hs && hs.pauseAnimations) hs.pauseAnimations(); }
+
 
   // ---------- Type-to-search country boxes ----------
   const ALIASES = { GB: "uk britain england scotland wales great britain united kingdom", US: "usa america united states", AE: "uae dubai abu dhabi emirates",
