@@ -1,6 +1,6 @@
 {
  "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines": {
-  "count": 8,
+  "count": 9,
   "error": "HTTP Error 403: Forbidden",
   "last": "2026-12-17"
  },
@@ -10,7 +10,7 @@
   "last": "2026-12-17"
  },
  "link:https://e-visa.gov.uz": {
-  "count": 8,
+  "count": 9,
   "error": "link not reachable",
   "last": "2026-12-17"
  },
@@ -20,21 +20,41 @@
   "last": "2026-12-17"
  },
  "link:https://visa.immigration.go.tz": {
-  "count": 8,
+  "count": 9,
   "error": "link not reachable",
   "last": "2026-12-17"
  },
  "link:https://visas.immigration.go.ug": {
-  "count": 8,
+  "count": 9,
   "error": "link not reachable",
   "last": "2026-12-17"
  },
  "link:https://www.evisa.gov.kh": {
-  "count": 8,
+  "count": 9,
   "error": "link not reachable",
   "last": "2026-12-17"
  },
- "link:https://www.legislation.gov.uk/eur/2005/1889/article/3": {
+ "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
+  "count": 1,
+  "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+  "last": "2026-12-17"
+ },
+ "https://www.roc-taiwan.org/in_en/post/2100.html": {
+  "count": 1,
+  "error": "the site showed a block or error page instead of the real page",
+  "last": "2026-12-17"
+ },
+ "https://www.mea.gov.in/vffin.htm": {
+  "count": 1,
+  "error": "HTTP Error 403: Forbidden",
+  "last": "2026-12-17"
+ },
+ "link:https://newdelhi-emb.mfa.gov.tr/Mission": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-17"
+ },
+ "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
   "count": 1,
   "error": "link not reachable",
   "last": "2026-12-17"
