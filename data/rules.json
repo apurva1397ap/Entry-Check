@@ -555,7 +555,7 @@
    ],
    "status": "active",
    "source_name": "Ministry of External Affairs, India (official)",
-   "source_url": "https://fsi.mea.gov.in/VFFIN.htm",
+   "source_url": "https://www.mea.gov.in/vffin.htm",
    "verified": "2026-12-10"
   },
   {
@@ -592,7 +592,7 @@
    ],
    "status": "active",
    "source_name": "Ministry of External Affairs, India (official)",
-   "source_url": "https://fsi.mea.gov.in/VFFIN.htm",
+   "source_url": "https://www.mea.gov.in/vffin.htm",
    "verified": "2026-12-10"
   }
  ],
@@ -604,9 +604,9 @@
    "when_days": 60,
    "set": 30,
    "note": "Thailand cut visa-free stays from 60 to 30 days from 15 Sep 2026, and shortened the list of eligible nationalities. Check the official Thai embassy page for your passport.",
-   "source_name": "TTG Asia (report on Thailand's Royal Gazette announcements)",
-   "source_url": "https://www.ttgasia.com/2026/09/08/thailand-cuts-visa-free-stay-to-30-days-for-60-countries/",
-   "verified": "2026-12-10"
+   "source_name": "Government of Thailand, Public Relations Department (Royal Gazette notice)",
+   "source_url": "https://thailand.prd.go.th/en/content/category/detail/id/48/iid/538547",
+   "verified": "2026-12-17"
   },
   {
    "id": "my-in-30-days",

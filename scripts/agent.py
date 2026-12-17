@@ -144,6 +144,11 @@ def gate(edit, rule, page_norm):
     return True, "ok", bool(safe)
 
 
+RELEVANT = re.compile(r"\b(visas?|e-?visas?|entry|enter|entering|arriv\w*|exempt\w*|permits?|residen\w*|passports?|stay|days|"
+                      r"nationals|nationality|citizens?|holders?|eligib\w*|biometrics?|fees?|etias|eta|travel authori[sz]ation|"
+                      r"immigration|border|consul\w*|embassy|validity)\b", re.I)
+
+
 NUMBER_WORDS = {7: ["seven"], 14: ["fourteen", "two weeks"], 15: ["fifteen"], 21: ["twenty-one", "three weeks"],
                 30: ["thirty", "one month"], 45: ["forty-five"], 60: ["sixty", "two months"], 90: ["ninety", "three months"],
                 180: ["one hundred and eighty", "six months"], 6: ["six"], 3: ["three"]}
@@ -260,6 +265,11 @@ def check_page(url, rs, idx, fails, log):
             fails[url] = {"count": fails.get(url, {}).get("count", 0) + 1, "error": str(e)[:200], "last": TODAY.isoformat()}
             log["unreadable"].append(url); print("FAIL", url, e); return
         if not text.strip(): return
+        if watch.looks_blocked(text):
+            fails[url] = {"count": fails.get(url, {}).get("count", 0) + 1, "error": "the site showed a block or error page instead of the real page", "last": TODAY.isoformat()}
+            log["unreadable"].append(url); print("BLOCKED", url); return
+        if snap.exists() and watch.looks_blocked(snap.read_text()):
+            snap.unlink()  # the saved copy was an error page: start again from the real page
         if not snap.exists():
             if not DRY: snap.write_text(text)
             print("baseline saved", url); return
@@ -270,6 +280,13 @@ def check_page(url, rs, idx, fails, log):
             return
         diff = "\n".join(difflib.unified_diff(old.splitlines(), text.splitlines(), "before", "after", lineterm="", n=1))
         if not DRY: snap.write_text(text)
+        # Only changed lines that talk about entry rules count. Everything else is page noise.
+        changed = [l[1:] for l in diff.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+        names = {n.lower() for r in rs for n in (r.get("destination_name") or "",) if n}
+        if not any(RELEVANT.search(l) or any(n in l.lower() for n in names) for l in changed):
+            for r in rs: r["checked"] = TODAY.isoformat()
+            log["ignored"].append({"url": url, "why": "only page layout or unrelated text changed"})
+            print("noise only", url); return
         ids = [r["id"] for r in rs]
         prop = propose(rs, diff, text)
         if prop is None:

@@ -24,16 +24,44 @@ UA = "Mozilla/5.0 (compatible; EntryCheckWatcher/1.0; +https://github.com)"
 
 
 class TextExtractor(html.parser.HTMLParser):
-    SKIP = {"script", "style", "noscript", "svg", "head", "nav", "footer"}
+    SKIP = {"script", "style", "noscript", "svg", "head", "nav", "footer", "aside", "form", "button", "select"}
     def __init__(self):
         super().__init__(); self.out = []; self.skip = 0
+        self.article = []; self.in_article = 0; self.article_done = False
     def handle_starttag(self, tag, attrs):
         if tag in self.SKIP: self.skip += 1
-        if tag in ("p", "li", "br", "tr", "h1", "h2", "h3", "h4", "div", "td"): self.out.append("\n")
+        if tag == "article" and not self.article_done: self.in_article += 1
+        if tag in ("p", "li", "br", "tr", "h1", "h2", "h3", "h4", "div", "td"):
+            self.out.append("\n")
+            if self.in_article: self.article.append("\n")
     def handle_endtag(self, tag):
         if tag in self.SKIP and self.skip: self.skip -= 1
+        if tag == "article" and self.in_article:
+            self.in_article -= 1
+            if not self.in_article: self.article_done = True
     def handle_data(self, data):
-        if not self.skip: self.out.append(data)
+        if self.skip: return
+        self.out.append(data)
+        if self.in_article: self.article.append(data)
+
+
+# Lines that change on every visit and say nothing about visa rules.
+NOISE = re.compile(
+    r"(\bviews?\b|\d{1,2}:\d{2}|copyright|©|cookie|\b\d+\s*(?:s|m|h|hr|hrs|hours?|mins?|minutes?|days?|weeks?)\s+ago\b"
+    r"|^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+\d{1,2}(?:st|nd|rd|th)?\s+[a-z]+\s+\d{4}$"
+    r"|^[a-z/_]+\s+(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,"
+    r"|share this|follow us|subscribe|newsletter|advertisement|related (?:news|articles|stories)|read more|most read|trending)", re.I)
+TOKEN = re.compile(r"^[A-Za-z0-9_.:/=+-]{10,}$")  # session ids, hashes, tracking codes
+
+
+def clean_lines(text):
+    out = []
+    for l in text.split("\n"):
+        l = re.sub(r"\s+", " ", l).strip()
+        if len(l) <= 2 or NOISE.search(l): continue
+        if TOKEN.match(l) and re.search(r"\d", l) and re.search(r"[A-Za-z]", l): continue
+        out.append(l)
+    return "\n".join(out)
 
 
 def page_text(url):
@@ -41,10 +69,19 @@ def page_text(url):
     with urllib.request.urlopen(req, timeout=40) as r:
         raw = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
     p = TextExtractor(); p.feed(raw)
-    lines = [re.sub(r"\s+", " ", l).strip() for l in "".join(p.out).split("\n")]
-    # Drop lines that change on every visit (view counters, timestamps) so they don't cause false alarms.
-    noise = re.compile(r"(\bviews?\b|\d{1,2}:\d{2}|copyright|©|cookie)", re.I)
-    return "\n".join(l for l in lines if len(l) > 2 and not noise.search(l))
+    art = clean_lines("".join(p.article))
+    # News sites: watch only the article itself, not the sidebars and headline lists around it.
+    if len(art) > 400: return art
+    return clean_lines("".join(p.out))
+
+
+# A page that only says "access denied" or "turn off your VPN" is not the real page.
+BLOCKED = re.compile(r"(access denied|vpn or proxy|verify you are (?:a )?human|are you a robot|enable javascript|captcha|"
+                     r"this site can.t be reached|403 forbidden|request (?:was )?blocked|attention required|just a moment)", re.I)
+
+
+def looks_blocked(text):
+    return len(text) < 1500 and bool(BLOCKED.search(text))
 
 
 def slug(url):
