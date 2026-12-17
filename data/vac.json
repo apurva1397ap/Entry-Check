@@ -41,7 +41,7 @@
    "IN": {"provider": "VFS", "cities": "Australian Biometrics Collection Centres across India, run by VFS Global", "note": "Apply online first. Go to a centre only if Home Affairs sends you a letter asking for biometrics. Some people can use the Australian Immi App instead.", "source_url": "https://india.embassy.gov.au/ndli/vm_biometrics.html", "verified": "2026-12-11"}
   },
   "TR": {
-   "IN": {"provider": "VFS", "cities": "VFS Global Türkiye centres in India", "note": "Since 12 January 2026 all Turkish sticker visa applications in India go through VFS Global. Check first whether you qualify for the e-Visa instead.", "source_url": "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/416130", "verified": "2026-12-11"}
+   "IN": {"provider": "VFS", "cities": "VFS Global Türkiye centres in India", "note": "Since 12 January 2026 all Turkish sticker visa applications in India go through VFS Global. Check first whether you qualify for the e-Visa instead.", "source_url": "https://newdelhi-emb.mfa.gov.tr/Mission", "verified": "2026-12-11"}
   }
  }
 }
