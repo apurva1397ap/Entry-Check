@@ -125,7 +125,7 @@
    "source_name": "GDRFA Dubai (official)",
    "source_url": "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8",
    "verified": "2026-12-10",
-   "checked": "2026-12-17"
+   "checked": "2026-12-18"
   },
   {
    "id": "ae-in-uk-residence",
@@ -157,7 +157,7 @@
    "source_name": "UAE Embassy London (official)",
    "source_url": "https://www.mofa.gov.ae/en/Missions/London/Services/Visa-Information",
    "verified": "2026-12-10",
-   "checked": "2026-12-17"
+   "checked": "2026-12-18"
   },
   {
    "id": "mx-any-visa-or-pr",
@@ -205,7 +205,8 @@
    "status": "active",
    "source_name": "Embassy of Mexico in India (official)",
    "source_url": "https://embamex.sre.gob.mx/india/en/consulares/traveling-to-mexico",
-   "verified": "2026-12-10"
+   "verified": "2026-12-10",
+   "checked": "2026-12-18"
   },
   {
    "id": "ge-any-visa-or-residence",
@@ -240,7 +241,7 @@
    "source_name": "Government of Georgia, official list of recognised visas and permits",
    "source_url": "https://matsne.gov.ge/en/document/view/2867377",
    "verified": "2026-12-10",
-   "checked": "2026-12-17"
+   "checked": "2026-12-18"
   },
   {
    "id": "ph-in-ajacssuk",
@@ -364,7 +365,7 @@
    "source_name": "Albania Ministry for Europe and Foreign Affairs (official)",
    "source_url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/",
    "verified": "2026-12-10",
-   "checked": "2026-12-16"
+   "checked": "2026-12-18"
   },
   {
    "id": "rs-any-visa-or-residence",
@@ -396,7 +397,7 @@
    "source_name": "Serbia Ministry of Foreign Affairs (official)",
    "source_url": "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-requirements",
    "verified": "2026-12-10",
-   "checked": "2026-12-17"
+   "checked": "2026-12-18"
   },
   {
    "id": "tw-tac",
@@ -606,7 +607,8 @@
    "note": "Thailand cut visa-free stays from 60 to 30 days from 15 Sep 2026, and shortened the list of eligible nationalities. Check the official Thai embassy page for your passport.",
    "source_name": "Government of Thailand, Public Relations Department (Royal Gazette notice)",
    "source_url": "https://thailand.prd.go.th/en/content/category/detail/id/48/iid/538547",
-   "verified": "2026-12-17"
+   "verified": "2026-12-17",
+   "checked": "2026-12-18"
   },
   {
    "id": "my-in-30-days",
