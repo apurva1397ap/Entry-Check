@@ -1,8 +1,8 @@
 {
  "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines": {
-  "count": 10,
+  "count": 11,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "https://fsi.mea.gov.in/VFFIN.htm": {
   "count": 8,
@@ -10,9 +10,9 @@
   "last": "2026-12-17"
  },
  "link:https://e-visa.gov.uz": {
-  "count": 10,
+  "count": 11,
   "error": "link not reachable",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "link:https://fsi.mea.gov.in/VFFIN.htm": {
   "count": 8,
@@ -20,28 +20,48 @@
   "last": "2026-12-17"
  },
  "link:https://visa.immigration.go.tz": {
-  "count": 10,
+  "count": 11,
   "error": "link not reachable",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "link:https://visas.immigration.go.ug": {
-  "count": 10,
+  "count": 11,
   "error": "link not reachable",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "link:https://www.evisa.gov.kh": {
-  "count": 10,
+  "count": 11,
   "error": "link not reachable",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "https://www.mea.gov.in/vffin.htm": {
-  "count": 2,
+  "count": 3,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
+ },
+ "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
+  "count": 1,
+  "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Temporarily",
+  "last": "2026-12-19"
  },
  "https://www.roc-taiwan.org/in_en/post/2100.html": {
   "count": 1,
   "error": "the site showed a block or error page instead of the real page",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
+ },
+ "link:https://newdelhi-emb.mfa.gov.tr/Mission": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-19"
+ },
+ "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-19"
+ },
+ "link:https://www.legislation.gov.uk/eur/2005/1889/article/3": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-19"
  }
 }
