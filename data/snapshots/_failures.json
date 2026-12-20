@@ -1,8 +1,8 @@
 {
  "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines": {
-  "count": 11,
+  "count": 12,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
  },
  "https://fsi.mea.gov.in/VFFIN.htm": {
   "count": 8,
@@ -10,9 +10,9 @@
   "last": "2026-12-17"
  },
  "link:https://e-visa.gov.uz": {
-  "count": 11,
+  "count": 12,
   "error": "link not reachable",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
  },
  "link:https://fsi.mea.gov.in/VFFIN.htm": {
   "count": 8,
@@ -20,48 +20,98 @@
   "last": "2026-12-17"
  },
  "link:https://visa.immigration.go.tz": {
-  "count": 11,
+  "count": 12,
   "error": "link not reachable",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
  },
  "link:https://visas.immigration.go.ug": {
-  "count": 11,
+  "count": 12,
   "error": "link not reachable",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
  },
  "link:https://www.evisa.gov.kh": {
-  "count": 11,
+  "count": 12,
   "error": "link not reachable",
-  "last": "2026-12-19"
- },
- "https://www.mea.gov.in/vffin.htm": {
-  "count": 3,
-  "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
  },
  "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 1,
+  "count": 2,
   "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Temporarily",
-  "last": "2026-12-19"
- },
- "https://www.roc-taiwan.org/in_en/post/2100.html": {
-  "count": 1,
-  "error": "the site showed a block or error page instead of the real page",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission": {
-  "count": 1,
+  "count": 2,
   "error": "link not reachable",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 1,
+  "count": 2,
   "error": "link not reachable",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
  },
  "link:https://www.legislation.gov.uk/eur/2005/1889/article/3": {
+  "count": 2,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8": {
+  "count": 1,
+  "error": "<urlopen error timed out>",
+  "last": "2026-12-20"
+ },
+ "link:https://ambnewdelhi.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/": {
   "count": 1,
   "error": "link not reachable",
-  "last": "2026-12-19"
+  "last": "2026-12-20"
+ },
+ "link:https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://india.diplo.de/in-en/service/2564504-2564504?isLocal=false&isPreview=false": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://travel-europe.europa.eu/en/etias": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://uk.diplo.de/uk-en/02/a-transit-requirement-lifted-for-indian-nationals-2774162": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://uk.diplo.de/uk-en/02/visa": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://www.e-arrivalcard.go.kr/err/503_eac.html": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://www.evisa.gov.ge/GeoVisa/": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://www.k-eta.go.kr": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
+ },
+ "link:https://www.visa.go.kr": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-20"
  }
 }
