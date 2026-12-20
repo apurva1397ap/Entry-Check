@@ -51,31 +51,62 @@ def norm(s):
 
 # ---------- the AI (Gemini free tier, or a fake for tests) ----------
 _fake = None
+_model = None
+def _models(key):
+    """Ask Google which models this key can use, best Flash model first."""
+    try:
+        with urllib.request.urlopen(f"https://generativelanguage.googleapis.com/v1beta/models?key={key}&pageSize=200", timeout=30) as r:
+            ms = json.loads(r.read()).get("models", [])
+    except Exception as e:
+        print("Could not list Gemini models:", e); return []
+    names = [m["name"].split("/", 1)[1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])]
+    flash = [n for n in names if "flash" in n and "lite" not in n and "image" not in n and "tts" not in n and "audio" not in n and "live" not in n]
+    def score(n):
+        v = re.findall(r"(\d+(?:\.\d+)?)", n)
+        return (n.endswith("-latest") or n == "gemini-flash-latest", "preview" not in n and "exp" not in n, float(v[0]) if v else 0)
+    return sorted(flash, key=score, reverse=True)
+
+
+def _call(model, key, prompt):
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+        data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                         "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}).encode(),
+        headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=120) as r:
+        out = json.loads(r.read())
+    return json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
+
+
+_fake = None
 def llm(prompt):
-    global _fake
+    global _fake, _model
     fake = os.environ.get("ENTRYCHECK_FAKE_LLM")
     if fake:
         if _fake is None: _fake = json.loads(pathlib.Path(fake).read_text())
         return _fake.pop(0) if _fake else None
     key = os.environ.get("GEMINI_API_KEY")
     if not key: return None
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-    req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
-        data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                         "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}).encode(),
-        headers={"Content-Type": "application/json"}, method="POST")
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                out = json.loads(r.read())
-            return json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
-        except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < 2:  # free-tier rate limit: wait and retry
-                import time; time.sleep(30); continue
-            print("Gemini error:", e); return None
-        except Exception as e:
-            print("Gemini error:", e); return None
+    tried = []
+    candidates = [_model] if _model else [os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"]
+    while candidates:
+        model = candidates.pop(0)
+        if not model or model in tried: continue
+        tried.append(model)
+        for attempt in range(3):
+            try:
+                res = _call(model, key, prompt); _model = model; return res
+            except urllib.error.HTTPError as e:
+                if e.code in (404, 400) and not candidates and len(tried) < 6:
+                    print(f"Gemini model '{model}' not available ({e.code}); looking for a current one")
+                    candidates = [m for m in _models(key) if m not in tried][:4]
+                    break
+                if e.code in (429, 500, 503) and attempt < 2:
+                    import time; time.sleep(30); continue
+                print("Gemini error:", model, e); break
+            except Exception as e:
+                print("Gemini error:", model, e); break
+    return None
 
 
 def propose(rules_for_page, diff, page):
@@ -144,9 +175,10 @@ def gate(edit, rule, page_norm):
     return True, "ok", bool(safe)
 
 
-RELEVANT = re.compile(r"\b(visas?|e-?visas?|entry|enter|entering|arriv\w*|exempt\w*|permits?|residen\w*|passports?|stay|days|"
-                      r"nationals|nationality|citizens?|holders?|eligib\w*|biometrics?|fees?|etias|eta|travel authori[sz]ation|"
-                      r"immigration|border|consul\w*|embassy|validity)\b", re.I)
+# Words that only appear when a page is talking about who may enter and how.
+RELEVANT = re.compile(r"\b(visas?|e-?visas?|visa[- ]free|on arrival|exempt\w*|exemption|permits?|residen\w*|passports?|"
+                      r"nationals|nationality|citizens of|holders of|eligib\w*|etias|travel authori[sz]ation|"
+                      r"immigration|period of stay|days? (?:stay|visa)|stay of up to|up to \d+ days)\b", re.I)
 
 
 NUMBER_WORDS = {7: ["seven"], 14: ["fourteen", "two weeks"], 15: ["fifteen"], 21: ["twenty-one", "three weeks"],
@@ -325,7 +357,7 @@ def finish(rules, before, idx, fails, log):
     if bad:
         issue("Watcher: some official pages could not be read",
                          "These official pages or apply links failed several days in a row. Please open each one and fix the link in data/ if it has moved:\n\n" +
-                         "\n".join(f"- {u.replace('link:', '')}: {v['error']} (failed {v['count']} runs)" for u, v in bad.items()))
+                         "\n".join(f"- {u.replace('link:', '')}" for u in sorted(bad)))
     stale = [r for r in idx.values() if (TODAY - datetime.date.fromisoformat(r["verified"])).days > watch.RECHECK_DAYS
              and r.get("checked") != TODAY.isoformat()]
     if stale:

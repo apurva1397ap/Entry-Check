@@ -6,7 +6,7 @@ Runs from .github/workflows/watch-rules.yml. Needs (as GitHub secrets / env):
   GITHUB_TOKEN       - provided automatically by GitHub Actions
   GITHUB_REPOSITORY  - provided automatically ("you/your-repo")
   GEMINI_API_KEY     - optional, free key from https://aistudio.google.com/apikey
-  GEMINI_MODEL       - optional, defaults to gemini-2.5-flash
+  GEMINI_MODEL       - optional, defaults to gemini-flash-latest
 Run locally without any keys:  python scripts/watch.py --dry-run
 """
 import datetime, difflib, hashlib, html.parser, json, os, pathlib, re, sys, urllib.error, urllib.parse, urllib.request
@@ -76,7 +76,7 @@ def page_text(url):
 
 
 # A page that only says "access denied" or "turn off your VPN" is not the real page.
-BLOCKED = re.compile(r"(access denied|vpn or proxy|verify you are (?:a )?human|are you a robot|enable javascript|captcha|"
+BLOCKED = re.compile(r"(verifying your browser|checking your browser|incident id|security check|access denied|vpn or proxy|verify you are (?:a )?human|are you a robot|enable javascript|captcha|"
                      r"this site can.t be reached|403 forbidden|request (?:was )?blocked|attention required|just a moment)", re.I)
 
 
@@ -139,7 +139,12 @@ def open_issue(title, body, labels=("watcher",)):
     existing = gh("GET", "/issues?state=open&labels=watcher&per_page=100") or []
     for i in existing if isinstance(existing, list) else []:
         if i.get("title") == title:
-            gh("POST", f"/issues/{i['number']}/comments", {"body": body}); return
+            # Only comment when something is different, so you don't get the same email every day.
+            comments = gh("GET", f"/issues/{i['number']}/comments?per_page=100") or []
+            last = comments[-1].get("body") if isinstance(comments, list) and comments else i.get("body")
+            if (last or "").strip() != body.strip():
+                gh("POST", f"/issues/{i['number']}/comments", {"body": body})
+            return
     gh("POST", "/issues", {"title": title, "body": body, "labels": list(labels)})
 
 
@@ -148,7 +153,7 @@ def ask_gemini(rules_for_page, diff):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
     prompt = f"""You help keep a travel visa website accurate. An official government page changed.
 Here are the rules our site currently shows that rely on this page (JSON):
 {json.dumps(rules_for_page, indent=1)}
