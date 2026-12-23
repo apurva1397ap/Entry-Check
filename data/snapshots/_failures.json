@@ -1,8 +1,8 @@
 {
  "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines": {
-  "count": 14,
+  "count": 15,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "https://fsi.mea.gov.in/VFFIN.htm": {
   "count": 8,
@@ -10,9 +10,9 @@
   "last": "2026-12-17"
  },
  "link:https://e-visa.gov.uz": {
-  "count": 14,
+  "count": 15,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "link:https://fsi.mea.gov.in/VFFIN.htm": {
   "count": 8,
@@ -20,58 +20,68 @@
   "last": "2026-12-17"
  },
  "link:https://visa.immigration.go.tz": {
-  "count": 14,
+  "count": 15,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "link:https://visas.immigration.go.ug": {
-  "count": 14,
+  "count": 15,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "link:https://www.evisa.gov.kh": {
-  "count": 14,
+  "count": 15,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 4,
+  "count": 5,
   "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Temporarily",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission": {
-  "count": 4,
+  "count": 5,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 4,
+  "count": 5,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "link:https://india.diplo.de/in-en/service/2564504-2564504?isLocal=false&isPreview=false": {
-  "count": 3,
+  "count": 4,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "link:https://uk.diplo.de/uk-en/02/a-transit-requirement-lifted-for-indian-nationals-2774162": {
-  "count": 3,
+  "count": 4,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "link:https://uk.diplo.de/uk-en/02/visa": {
-  "count": 3,
+  "count": 4,
   "error": "link not reachable",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
- "https://www.mea.gov.in/vffin.htm": {
-  "count": 2,
-  "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-22"
- },
- "https://www.roc-taiwan.org/in_en/post/2100.html": {
+ "link:https://www.e-arrivalcard.go.kr/err/503_eac.html": {
   "count": 1,
-  "error": "the site showed a block or error page instead of the real page",
-  "last": "2026-12-22"
+  "error": "link not reachable",
+  "last": "2026-12-23"
+ },
+ "link:https://www.evisa.gov.tr": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-23"
+ },
+ "link:https://www.k-eta.go.kr": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-23"
+ },
+ "link:https://www.visa.go.kr": {
+  "count": 1,
+  "error": "link not reachable",
+  "last": "2026-12-23"
  }
 }
