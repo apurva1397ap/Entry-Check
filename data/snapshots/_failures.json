@@ -1,8 +1,8 @@
 {
  "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines": {
-  "count": 17,
+  "count": 18,
   "error": "HTTP Error 403: Forbidden",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "https://fsi.mea.gov.in/VFFIN.htm": {
   "count": 8,
@@ -10,9 +10,9 @@
   "last": "2026-12-17"
  },
  "link:https://e-visa.gov.uz": {
-  "count": 17,
+  "count": 18,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "link:https://fsi.mea.gov.in/VFFIN.htm": {
   "count": 8,
@@ -20,78 +20,58 @@
   "last": "2026-12-17"
  },
  "link:https://visa.immigration.go.tz": {
-  "count": 17,
+  "count": 18,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "link:https://visas.immigration.go.ug": {
-  "count": 17,
+  "count": 18,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "link:https://www.evisa.gov.kh": {
-  "count": 17,
+  "count": 18,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 7,
+  "count": 8,
   "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission": {
-  "count": 7,
+  "count": 8,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "link:https://newdelhi-emb.mfa.gov.tr/Mission/ShowAnnouncement/361514": {
-  "count": 7,
+  "count": 8,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "link:https://india.diplo.de/in-en/service/2564504-2564504?isLocal=false&isPreview=false": {
-  "count": 6,
+  "count": 7,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "link:https://uk.diplo.de/uk-en/02/a-transit-requirement-lifted-for-indian-nationals-2774162": {
-  "count": 6,
+  "count": 7,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "link:https://uk.diplo.de/uk-en/02/visa": {
-  "count": 6,
+  "count": 7,
   "error": "link not reachable",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
- "link:https://ambnewdelhi.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/": {
+ "https://www.roc-taiwan.org/in_en/post/2100.html": {
   "count": 1,
-  "error": "link not reachable",
-  "last": "2026-12-25"
+  "error": "the site showed a block or error page instead of the real page",
+  "last": "2026-12-26"
  },
- "link:https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/": {
+ "https://www.mea.gov.in/vffin.htm": {
   "count": 1,
-  "error": "link not reachable",
-  "last": "2026-12-25"
- },
- "link:https://www.e-arrivalcard.go.kr/err/503_eac.html": {
-  "count": 1,
-  "error": "link not reachable",
-  "last": "2026-12-25"
- },
- "link:https://www.evisa.gov.tr": {
-  "count": 1,
-  "error": "link not reachable",
-  "last": "2026-12-25"
- },
- "link:https://www.k-eta.go.kr": {
-  "count": 1,
-  "error": "link not reachable",
-  "last": "2026-12-25"
- },
- "link:https://www.visa.go.kr": {
-  "count": 1,
-  "error": "link not reachable",
-  "last": "2026-12-25"
+  "error": "HTTP Error 403: Forbidden",
+  "last": "2026-12-26"
  }
 }
